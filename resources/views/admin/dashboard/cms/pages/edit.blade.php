@@ -73,7 +73,8 @@
                                                             @endif
                                                         </div>
                                                         @include('admin.layouts.scriptSlug')
-                                                        {{-- End Slug --}}
+                                                    </div>
+                                                    {{-- End Slug --}}
 
 
 
@@ -172,15 +173,8 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
-
-
-
-                </div>
-
-
-                <div class="col-md-4">
+                            <div class="col-md-4">
 
                     <div class="accordion mt-4 mb-4" id="accordionExampleSetting">
                         <div class="accordion-item border rounded">
@@ -281,6 +275,7 @@
                         </div>
                     </div>
                 </div>
+                        </div>
                 {{-- Butoooons ------------------------------------------------------------------------- --}}
                 <div class="row mb-3 text-end">
                     <div>
@@ -292,12 +287,8 @@
                             class="btn btn-outline-success waves-effect waves-light  btn-sm">@lang('button.save_update')</button>
                     </div>
                 </div>
-            </div>
-
-
-
-
             </form>
+            </div>
             @if ($page->files && count($page->files) > 0)
                 @foreach ($page->files as $index => $file)
                     <form id="delete-file-{{ $index }}" action="{{ route('admin.delete-page-file') }}"
@@ -311,8 +302,6 @@
         </div>
     </div>
     </div>
-
-    </div> <!-- container-fluid -->
 
 @endsection
 
