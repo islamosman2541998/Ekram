@@ -48,7 +48,7 @@
                                                             <div class="col-sm-10">
                                                                 <input type="text" id="title{{ $key }}"
                                                                     name="{{ $locale }}[title]"
-                                                                    value="{{ @$homeSetting->trans->where('locale', $locale)->first()->title }}"
+                                                                    value="{{ @$homeSetting->trans->where('locale', $locale)->first()?->title }}"
                                                                     class="form-control title">
                                                                 @if ($errors->has($locale . '.title'))
                                                                     <span
@@ -64,7 +64,7 @@
                                                                 class="col-sm-2 col-form-label">{{ trans('admin.description_in') . trans('lang.' . Locale::getDisplayName($locale)) }}
                                                             </label>
                                                             <div class="col-sm-10 mb-2">
-                                                                <textarea id="description{{ $key }}" name="{{ $locale }}[description]">{{ @$homeSetting->trans->where('locale', $locale)->first()->description }}  </textarea>
+                                                                <textarea id="description{{ $key }}" name="{{ $locale }}[description]">{{ @$homeSetting->trans->where('locale', $locale)->first()?->description }}  </textarea>
                                                                 @if ($errors->has($locale . '.description'))
                                                                     <span
                                                                         class="missiong-spam">{{ $errors->first($locale . '.description') }}</span>

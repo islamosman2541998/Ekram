@@ -7,7 +7,7 @@
         <li>
             <div class="toggler p-1 @if(@$item_parent_id == $item->id  || in_array(@$item->id ?? [], @$menu_parent_ids ?? []) || in_array(@$item->id ?? [], @$menu_parent_ids ?? []) ) active @endif @if(@$item->id == @$menu->id || @$item_parent_id == $item->id) active  current @endif">
                 <i class="far fa-folder"></i>
-                {{ optional( $item->trans)->where('locale', $current_lang)->first()->title }} 
+                {{ optional( $item->trans)->where('locale', $current_lang)->first()?->title }} 
                 {{-- <div class="toggler-remain float-end"> --}}
                     {{-- <a href="{{ route('admin.menus.create', @$item->id??0) }}" data-hover="@lang('admin.create')" class="text-success" ><i class="fas fa-plus"></i></a> --}}
                     {{-- <div class="togger-edit"><a href="{{ route('admin.menus.edit', $item->id) }}" class="text-warning" data-hover="@lang('admin.edit')"><i class="bx bxs-edit"></i></a></div> --}}
@@ -27,7 +27,7 @@
     @else
         <li class="todo  @if(@$item_parent_id == $item->id  || in_array(@$item->id ?? [], @$menu_parent_ids ?? []) || in_array(@$item->id ?? [], @$menu_parent_ids ?? []) ) active @endif @if(@$item->id == @$menu->id || @$item_parent_id == $item->id) active  current @endif">
             <i class="far fa-file"></i>
-            {{ optional( $item->trans)->where('locale', $current_lang)->first()->title }}
+            {{ optional( $item->trans)->where('locale', $current_lang)->first()?->title }}
             {{-- <div class="toggler-remain float-end">
                 <a href="{{ route('admin.menus.create', @$item->id??0) }}" data-hover="@lang('admin.create')" class="text-success " ><i class="fas fa-plus"></i></a>
                 <div class="togger-edit"><a href="{{ route('admin.menus.edit', $item->id) }}" class="text-warning " data-hover="@lang('admin.edit')"><i class="bx bxs-edit"></i></a></div>

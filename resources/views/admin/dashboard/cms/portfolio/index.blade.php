@@ -22,7 +22,7 @@
                         <select class="form-select select2" name="tag_id" aria-label=".form-select-sm example">
                             <option value="" selected> {{ trans('tags.tags') }}</option>
                             @foreach ($tags as $tag)
-                            <option value="{{ $tag->id }}" {{ request()->input('tag_id') == $tag->id ? 'selected' : '' }}> {{ @$tag->trans->where('locale',$current_lang)->first()->title }} </option>
+                            <option value="{{ $tag->id }}" {{ request()->input('tag_id') == $tag->id ? 'selected' : '' }}> {{ @$tag->trans->where('locale',$current_lang)->first()?->title }} </option>
                             @endforeach
                         </select>
                     </div>
@@ -84,9 +84,9 @@
                                 <input form="update-pages" class="checkbox-check" type="checkbox" name="record[{{$item->id}}]" value={{ $item->id }}>
                             </td>
                             <td>{{ $items->firstItem() + $key  }}</td>
-                            <td>{{ @$item->trans->where('locale',$current_lang)->first()->title}} </td>
+                            <td>{{ @$item->trans->where('locale',$current_lang)->first()?->title}} </td>
                             <td> <a href="{{ getImage($item->image) }}" target="_blank"><img src="{{ getImageThumb($item->image) }}" alt="" width="100"></a> </td>
-                            <td> <span class="badge bg-success">{{ @$item->tag != null ? @$item->tag->trans->where('locale',$current_lang)->first()->title : ""  }}</span></td>
+                            <td> <span class="badge bg-success">{{ @$item->tag != null ? @$item->tag?->trans->where('locale',$current_lang)->first()?->title : ""  }}</span></td>
                             <td>{{ $item->sort }}</td>
                             <td>{{ $item->created_at }}</td>
                             <td>{{ $item->updated_at }}</td>

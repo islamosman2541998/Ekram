@@ -190,7 +190,7 @@
                                                         {{ trans('categories.category') }}</option>
                                                     @foreach ($categories as $item)
                                                     <option value="{{ $item->id }}" {{ old('category_id') == $item->id ? 'selected' : '' }}>
-                                                        {{ $item->trans->where('locale', $current_lang)->first()->title }}
+                                                        {{ $item->trans->where('locale', $current_lang)->first()?->title }}
                                                     </option>
                                                     @endforeach
                                                 </select>
@@ -206,7 +206,7 @@
                                                 <select multiple="" name="tags[]" class="form-control form-select  select2">
                                                     @foreach ($tags as $item)
                                                     <option value="{{ $item->id }}" {{ old('tag_id') == $item->id ? 'selected' : '' }}>
-                                                        {{ $item->trans->where('locale', $current_lang)->first()->title }}
+                                                        {{ $item->trans->where('locale', $current_lang)->first()?->title }}
                                                     </option>
                                                     @endforeach
                                                 </select>

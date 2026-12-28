@@ -32,14 +32,14 @@
                                     <div class="mb-3 row">
                                         <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.title_in') .  Locale::getDisplayName($locale)}}</label>
                                         <div class="col-sm-10">
-                                            <input class="form-control" type="text" name="{{ $locale }}[title]" disabled value="{{ $status->trans->where('locale',$locale)->first()->title }}" id="title{{ $key }}">
+                                            <input class="form-control" type="text" name="{{ $locale }}[title]" disabled value="{{ $status->trans->where('locale',$locale)->first()?->title }}" id="title{{ $key }}">
                                         </div>
                                     </div>
                                     {{-- slug ------------------------------------------------------------------------------------- --}}
                                     <div class="mb-3 row slug-section">
                                         <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.slug_in') .  Locale::getDisplayName($locale)}}</label>
                                         <div class="col-sm-10">
-                                            <input type="text" name="{{ $locale }}[slug]" disabled value="{{ $status->trans->where('locale',$locale)->first()->slug}}" id="slug{{ $key }}" class="form-control slug" required>
+                                            <input type="text" name="{{ $locale }}[slug]" disabled value="{{ $status->trans->where('locale',$locale)->first()?->slug}}" id="slug{{ $key }}" class="form-control slug" required>
                                         </div>
                                     </div>
 
@@ -47,7 +47,7 @@
                                     <div class="mb-3 row">
                                         <label for="example-text-input" class="col-sm-12 col-form-label"> @lang('admin.description_in') {{ Locale::getDisplayName($locale)}} </label>
                                         <div class="mb-2 col-sm-12">
-                                            <p>{!! $status->trans->where('locale',$locale)->first()->description !!}</p>
+                                            <p>{!! $status->trans->where('locale',$locale)->first()?->description !!}</p>
                                         </div>
                                     </div>
                                 </div>

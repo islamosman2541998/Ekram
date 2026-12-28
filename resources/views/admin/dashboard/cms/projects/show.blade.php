@@ -30,7 +30,7 @@
                                 <div class="row mb-3">
                                     <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.title_in') .   trans('lang.' .Locale::getDisplayName($locale)) }}</label>
                                     <div class="col-sm-10">
-                                        <input class="form-control" type="text" name="{{ $locale }}[title]" disabled value="{{ @$project->trans->where('locale', $locale)->first()->title }}" id="title{{ $key }}">
+                                        <input class="form-control" type="text" name="{{ $locale }}[title]" disabled value="{{ @$project->trans->where('locale', $locale)->first()?->title }}" id="title{{ $key }}">
                                     </div>
 
                                 </div>
@@ -91,7 +91,7 @@
                                 <div class="row mb-3">
                                     <div class="col-12">
                                         <label for="example-number-input" class="col-form-label col-md-6 col"> @lang('project.portfolio') </label>
-                                        <span class="text-primary col-md-6 col"> {{ @$project->portfolio ? @$project->portfolio->trans->where('locale',$current_lang)->first()->title : "__"  }}</span>
+                                        <span class="text-primary col-md-6 col"> {{ @$project->portfolio ? @$project->portfolio?->trans->where('locale',$current_lang)->first()?->title : "__"  }}</span>
                                     </div>
                                 </div>
 

@@ -40,7 +40,7 @@
                                                 <div class="col-sm-10">
                                                     <input class="form-control" type="text"
                                                         name="{{ $locale }}[title]"
-                                                        value="{{ @$slider->trans->where('locale', $locale)->first()->title }}"
+                                                        value="{{ @$slider->trans->where('locale', $locale)->first()?->title }}"
                                                         id="title{{ $key }}">
                                                 </div>
                                                 @if ($errors->has($locale . '.title'))
@@ -55,7 +55,7 @@
                                                 </label>
                                                 <div class="col-sm-10 mb-2">
                                                     <textarea id="description{{ $key }}" name="{{ $locale }}[description]" class="form-control"
-                                                        rows="4"> {{ @$slider->trans->where('locale', $locale)->first()->description }} </textarea>
+                                                        rows="4"> {{ @$slider->trans->where('locale', $locale)->first()?->description }} </textarea>
                                                     @if ($errors->has($locale . '.description'))
                                                         <span
                                                             class="missiong-spam">{{ $errors->first($locale . '.description') }}</span>

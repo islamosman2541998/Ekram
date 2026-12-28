@@ -92,7 +92,7 @@
                                                 <select class="form-select form-select-sm select2" name="portfolio_id">
                                                     <option value="" selected disabled> {{ trans('admin.please_select') }}</option>
                                                     @foreach ($portfolios as $portfolio)
-                                                    <option value="{{ $portfolio->id }}" {{ old('portfolio_id') == $portfolio->id ? 'selected' : '' }}> {{ @$portfolio->trans->where('locale', $current_lang)->first()->title }} </option>
+                                                    <option value="{{ $portfolio->id }}" {{ old('portfolio_id') == $portfolio->id ? 'selected' : '' }}> {{ @$portfolio->trans->where('locale', $current_lang)->first()?->title }} </option>
                                                     @endforeach
                                                 </select>
                                             </div>

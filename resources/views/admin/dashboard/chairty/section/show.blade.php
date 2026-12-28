@@ -31,7 +31,7 @@
                                 <div class="row mb-3">
                                     <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.title_in') . trans('lang.' . Locale::getDisplayName($locale)) }}</label>
                                     <div class="col-sm-10">
-                                        <input class="form-control" type="text" name="{{ $locale }}[title]" value="{{ @$item->trans->where('locale',$locale)->first()->title}}" id="title{{ $key }}" disabled>
+                                        <input class="form-control" type="text" name="{{ $locale }}[title]" value="{{ @$item->trans->where('locale',$locale)->first()?->title}}" id="title{{ $key }}" disabled>
                                     </div>
                                 </div>
 
@@ -41,7 +41,7 @@
                                     </label>
 
                                     <div class="col-sm-10">
-                                        <input type="text" id="slug{{ $key }}" name="{{ $locale }}[slug]" value="{{ @$item->trans->where('locale',$locale)->first()->slug}}" class="form-control slug" required disabled>
+                                        <input type="text" id="slug{{ $key }}" name="{{ $locale }}[slug]" value="{{ @$item->trans->where('locale',$locale)->first()?->slug}}" class="form-control slug" required disabled>
                                     </div>
                                 </div>
                                 {{-- End Slug --}}
@@ -53,7 +53,7 @@
                                         {{ trans('admin.description_in') . trans('lang.' . Locale::getDisplayName($locale)) }}
                                     </label>
                                     <div class="col-sm-12 mt-2">
-                                        <p>{!! @$item->trans->where('locale',$locale)->first()->description !!}</p>
+                                        <p>{!! @$item->trans->where('locale',$locale)->first()?->description !!}</p>
                                     </div>
                                 </div>
 
@@ -82,7 +82,7 @@
                                         <label for="example-number-input" class="col-md-6"> @lang('categories.parent')</label>
                                         <div class="row">
                                             @forelse($item->categories as $key => $category)
-                                                <span class="badge bg-primary m-1 col-md-2">{{  @$category->trans->where('locale',$current_lang)->first()->title }} </span>
+                                                <span class="badge bg-primary m-1 col-md-2">{{  @$category->trans->where('locale',$current_lang)->first()?->title }} </span>
                                             @empty
                                                 ___
                                             @endforelse

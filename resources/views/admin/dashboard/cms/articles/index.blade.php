@@ -86,11 +86,11 @@
                             </td>
                             <td>{{ $items->firstItem() + $key  }}</td>
                             <td>
-                                {{ @$item->trans->where('locale',$current_lang)->first()->title}}
+                                {{ @$item->trans->where('locale',$current_lang)->first()?->title}}
 
                             </td>
                             <td>
-                                {{ substr(removeHTML($item->trans?->where('locale',$current_lang)->first()->description?? ''),0,30) }}
+                                {{ substr(removeHTML($item->trans?->where('locale',$current_lang)->first()?->description?? ''),0,30) }}
 
                             </td>
                             <td>{{ $item->sort }}</td>
@@ -99,12 +99,12 @@
                                     @foreach ($item->tags as $key => $tag)
                                     @if($key == 4) <div class="col-md-12"> <span class="badge bg-success"> . . .</span> </div> @break @endif
                                     <div class="col-md-12">
-                                        <span class="badge bg-success">{{$tag->trans->where('locale',$current_lang)->first()->title }}</span>
+                                        <span class="badge bg-success">{{$tag->trans->where('locale',$current_lang)->first()?->title }}</span>
                                     </div>
                                 @endforeach
                                 </div>
                             </td> --}}
-                            <td>{{ @ $item->categories ? $item->categories->trans->where('locale',$current_lang)->first()->title : ""}}</td>
+                            <td>{{ @ $item->categories ? $item->categories?->trans->where('locale',$current_lang)->first()?->title : ""}}</td>
                             <td>{{ $item->created_at }}</td>
                             <td>{{ $item->updated_at }}</td>
                             <td>

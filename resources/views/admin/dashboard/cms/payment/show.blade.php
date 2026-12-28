@@ -41,12 +41,12 @@
                     <div class="tab-content">
                         <div class="p-3 tab-pane active" id="title{{ $key }}" role="tabpanel">
                             <p class="mb-0">
-                                {{ @$paymentMethod->trans->where('locale', $locale)->first()->title }}
+                                {{ @$paymentMethod->trans->where('locale', $locale)->first()?->title }}
                             </p>
                         </div>
                         <div class="p-3 tab-pane" id="content{{ $key }}" role="tabpanel">
                             <p class="mb-0">
-                                {!! @$paymentMethod->trans->where('locale', $locale)->first()->content !!}
+                                {!! @$paymentMethod->trans->where('locale', $locale)->first()?->content !!}
                             </p>
                         </div>
                     </div>

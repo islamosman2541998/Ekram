@@ -143,7 +143,7 @@
                                                 <option value="">@lang('decease.choose_project')</option>
                                                 @foreach ($charity_projects as $item)
                                                 <option value="{{ $item->id }}">
-                                                    {{ $item->trans->where('locale', $current_lang)->first()->title }}
+                                                    {{ $item->trans->where('locale', $current_lang)->first()?->title }}
                                                 </option>
                                                 @endforeach
                                             </select>

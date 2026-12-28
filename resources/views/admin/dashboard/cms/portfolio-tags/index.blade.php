@@ -77,7 +77,7 @@
                             </td>
                             <td>{{ $items->firstItem() + $key  }}</td>
                             <td>
-                                {{ @$item->trans->where('locale',$current_lang)->first()->title }}
+                                {{ @$item->trans->where('locale',$current_lang)->first()?->title }}
                             </td>
 
                             <td>{{ $item->sort }}</td>

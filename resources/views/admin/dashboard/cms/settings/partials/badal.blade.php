@@ -339,7 +339,7 @@
                                         <option value="" disabled> @lang('charityProject.choose_tag')</option>
                                         @forelse ($projects as $key => $project)
                                         <option value="{{ $project->id }}" {{ in_array($project->id, $projectsIds)  ?? [] ?  'selected' : '' }}>
-                                            {{ $project->trans->where('locale', $current_lang)->first()->title }}
+                                            {{ $project->trans->where('locale', $current_lang)->first()?->title }}
                                         </option>
                                         @empty
                                         @endforelse

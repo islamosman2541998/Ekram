@@ -30,7 +30,7 @@
                                 <div class="row mb-3">
                                     <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.title_in') . trans('lang.' .Locale::getDisplayName($locale)) }}</label>
                                     <div class="col-sm-10">
-                                        <input type="text" id="title{{ $key }}" name="{{ $locale }}[title]" disabled value="{{ @$item->trans->where('locale',$locale)->first()->title}}" class="form-control" required>
+                                        <input type="text" id="title{{ $key }}" name="{{ $locale }}[title]" disabled value="{{ @$item->trans->where('locale',$locale)->first()?->title}}" class="form-control" required>
 
                                     </div>
                                 </div>
@@ -40,7 +40,7 @@
                                     <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.slug_in') . trans('lang.' .Locale::getDisplayName($locale)) }} </label>
 
                                     <div class="col-sm-10">
-                                        <input type="text" id="slug{{ $key }}" name="{{ $locale }}[slug]" disabled value="{{ @$item->trans->where('locale',$locale)->first()->slug }}" class="form-control slug" required>
+                                        <input type="text" id="slug{{ $key }}" name="{{ $locale }}[slug]" disabled value="{{ @$item->trans->where('locale',$locale)->first()?->slug }}" class="form-control slug" required>
                                     </div>
                                 </div>
 
@@ -49,7 +49,7 @@
                                     <label for="example-text-input" class="col-sm-2 col-form-label">
                                         {{ trans('admin.description_in') . trans('lang.' .Locale::getDisplayName($locale)) }} </label>
                                     <div class="col-sm-10 mt-2">
-                                        <p>{!! @$item->trans->where('locale',$locale)->first()->slug !!}</p>
+                                        <p>{!! @$item->trans->where('locale',$locale)->first()?->slug !!}</p>
                                         @if ($errors->has($locale . '.description'))
                                         <span class="missiong-spam">{{ $errors->first($locale . '.description') }}</span>
                                         @endif
@@ -80,7 +80,7 @@
                                 <div class="row mb-3">
                                     <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.meta_title_in') . trans('lang.' .Locale::getDisplayName($locale)) }}</label>
                                     <div class="col-sm-10">
-                                        <input class="form-control" type="text" disabled name="{{ $locale }}[meta_title]" value="{{ @$item->trans->where('locale',$locale)->first()->meta_title }}" id="title{{ $key }}">
+                                        <input class="form-control" type="text" disabled name="{{ $locale }}[meta_title]" value="{{ @$item->trans->where('locale',$locale)->first()?->meta_title }}" id="title{{ $key }}">
                                     </div>
                                     @if ($errors->has($locale . '.meta_title'))
                                     <span class="missiong-spam">{{ $errors->first($locale . '.meta_title') }}</span>
@@ -92,7 +92,7 @@
                                     <label for="example-text-input" class="col-sm-2 col-form-label"> {{ trans('admin.meta_description_in') . trans('lang.' .Locale::getDisplayName($locale)) }}
                                     </label>
                                     <div class="col-sm-10 mb-2">
-                                        <textarea name="{{ $locale }}[meta_description]" disabled class="form-control description"> {{ @$item->trans->where('locale',$locale)->first()->meta_description }} </textarea>
+                                        <textarea name="{{ $locale }}[meta_description]" disabled class="form-control description"> {{ @$item->trans->where('locale',$locale)->first()?->meta_description }} </textarea>
                                         @if ($errors->has($locale . '.meta_description'))
                                         <span class="missiong-spam">{{ $errors->first($locale . '.meta_description') }}</span>
                                         @endif
@@ -104,7 +104,7 @@
                                     <label for="example-text-input" class="col-sm-2 col-form-label"> {{ trans('admin.meta_key_in') . trans('lang.' .Locale::getDisplayName($locale)) }}
                                     </label>
                                     <div class="col-sm-10 mb-2">
-                                        <textarea name="{{ $locale }}[meta_key]" disabled class="form-control description"> {{ @$item->trans->where('locale',$locale)->first()->meta_key }} </textarea>
+                                        <textarea name="{{ $locale }}[meta_key]" disabled class="form-control description"> {{ @$item->trans->where('locale',$locale)->first()?->meta_key }} </textarea>
                                         @if ($errors->has($locale . '.meta_key'))
                                         <span class="missiong-spam">{{ $errors->first($locale . '.meta_key') }}</span>
                                         @endif
@@ -146,7 +146,7 @@
                                 <div class="row mb-3">
                                     <div class="col-12">
                                         <label for="example-number-input" class="col-md-6"> @lang('categories.parent')</label>
-                                        <span class="text-primary col-md-6">{{ @$item->parent?  @$item->parent->trans->where('locale',$current_lang)->first()->title :""  }}</span>
+                                        <span class="text-primary col-md-6">{{ @$item->parent?  @$item->parent?->trans->where('locale',$current_lang)->first()?->title :""  }}</span>
                                     </div>
                                 </div>
 

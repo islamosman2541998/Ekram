@@ -43,7 +43,7 @@
                                         <option value="">@lang('attribute.choose_attrbiutesSet')</option>
                                         @foreach ($attribute_set as $item)
                                         <option value="{{ $item->id }}">
-                                            {{ $item->trans->where('locale', $current_lang)->first()->title }}
+                                            {{ $item->trans->where('locale', $current_lang)->first()?->title }}
                                         </option>
                                         @endforeach
                                     </select>

@@ -117,7 +117,7 @@
                                                 name="record[{{ $item->id }}]" value={{ $item->id }}>
                                         </td>
                                         <td>{{ $loop->iteration }}</td>
-                                        <td>{{ $item->trans->where('locale', $current_lang)->first()->title }}</td>
+                                        <td>{{ $item->trans->where('locale', $current_lang)->first()?->title }}</td>
                                         <td>{{ $item->full_name }}</td>
                                         <td>{{ $item->email }}</td>
                                         <td>{{ $item->mobile }}</td>

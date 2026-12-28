@@ -30,7 +30,7 @@
                                 <div class="row mb-3">
                                     <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.title_in') .  trans('lang.' .Locale::getDisplayName($locale)) }}</label>
                                     <div class="col-sm-10">
-                                        <input class="form-control" type="text" name="{{ $locale }}[title]" disabled value="{{ $portfolioTag->trans->where('locale',$locale)->first()->title }}" id="title{{ $key }}">
+                                        <input class="form-control" type="text" name="{{ $locale }}[title]" disabled value="{{ $portfolioTag->trans->where('locale',$locale)->first()?->title }}" id="title{{ $key }}">
                                     </div>
                                     @if($errors->has( $locale . '.title'))
                                     <span class="missiong-spam">{{ $errors->first( $locale . '.title') }}</span>

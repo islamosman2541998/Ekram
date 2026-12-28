@@ -91,7 +91,7 @@
                                                     <div class="mb-3 row">
                                                         <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.title_in') . trans('lang.' . Locale::getDisplayName($locale)) }}</label>
                                                         <div class="col-sm-10">
-                                                            <input class="form-control" type="text" name="{{ $locale }}[title]" value="{{ @$vendor->trans->where('locale', $current_lang)->first()->title }}" disabled id="title{{ $key }}">
+                                                            <input class="form-control" type="text" name="{{ $locale }}[title]" value="{{ @$vendor->trans->where('locale', $current_lang)->first()?->title }}" disabled id="title{{ $key }}">
                                                         </div>
                                                     </div>
 
@@ -101,7 +101,7 @@
                                                         </label>
 
                                                         <div class="col-sm-10">
-                                                            <input type="text" id="slug{{ $key }}" name="{{ $locale }}[slug]" value="{{ @$vendor->trans->where('locale', $current_lang)->first()->slug }}" disabled class="form-control slug" required>
+                                                            <input type="text" id="slug{{ $key }}" name="{{ $locale }}[slug]" value="{{ @$vendor->trans->where('locale', $current_lang)->first()?->slug }}" disabled class="form-control slug" required>
                                                         </div>
 
                                                         {{-- description ------------------------------------------------------------------------------------- --}}
@@ -111,7 +111,7 @@
                                                             </label>
                                                             <div class="mb-2 col-sm-12">
                                                                 <p>
-                                                                    {!! @$vendor->trans->where('locale', $current_lang)->first()->description !!}
+                                                                    {!! @$vendor->trans->where('locale', $current_lang)->first()?->description !!}
                                                                 </p>
 
                                                             </div>
@@ -137,7 +137,7 @@
                                                     <div class="mb-3 row">
                                                         <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.meta_title_in') . trans('lang.' . Locale::getDisplayName($locale)) }}</label>
                                                         <div class="col-sm-10">
-                                                            <input class="form-control" type="text" name="{{ $locale }}[meta_title]" value="{{ @$vendor->trans->where('locale', $current_lang)->first()->meta_title }}" disabled id="title{{ $key }}">
+                                                            <input class="form-control" type="text" name="{{ $locale }}[meta_title]" value="{{ @$vendor->trans->where('locale', $current_lang)->first()?->meta_title }}" disabled id="title{{ $key }}">
                                                         </div>
                                                     </div>
                                                     {{-- meta_description_ ------------------------------------------------------------------------------------- --}}
@@ -146,7 +146,7 @@
                                                             {{ trans('lang.' . Locale::getDisplayName($locale)) }}
                                                         </label>
                                                         <div class="mb-2 col-sm-10">
-                                                            <textarea name="{{ $locale }}[meta_description]" class="form-control description" disabled> {{ @$vendor->trans->where('locale', $current_lang)->first()->meta_description }} </textarea>
+                                                            <textarea name="{{ $locale }}[meta_description]" class="form-control description" disabled> {{ @$vendor->trans->where('locale', $current_lang)->first()?->meta_description }} </textarea>
                                                         </div>
                                                     </div>
                                                     {{-- meta_key_ ------------------------------------------------------------------------------------- --}}
@@ -155,7 +155,7 @@
                                                             {{ trans('lang.' . Locale::getDisplayName($locale)) }}
                                                         </label>
                                                         <div class="mb-2 col-sm-10">
-                                                            <textarea name="{{ $locale }}[meta_key]" class="form-control description" disabled> {{ @$vendor->trans->where('locale', $current_lang)->first()->meta_key }} </textarea>
+                                                            <textarea name="{{ $locale }}[meta_key]" class="form-control description" disabled> {{ @$vendor->trans->where('locale', $current_lang)->first()?->meta_key }} </textarea>
                                                         </div>
                                                     </div>
                                                     <hr>

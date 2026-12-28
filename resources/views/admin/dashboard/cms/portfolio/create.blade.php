@@ -93,7 +93,7 @@
                                                 <select class="form-select form-select-sm select2" name="tag_id">
                                                     <option value="" selected disabled> {{ trans('tags.tags') }}</option>
                                                     @foreach ($tags as $tag)
-                                                    <option value="{{ $tag->id }}" {{ old('tag_id') == $tag->id ? 'selected' : '' }}> {{ @$tag->trans->where('locale', $current_lang)->first()->title }} </option>
+                                                    <option value="{{ $tag->id }}" {{ old('tag_id') == $tag->id ? 'selected' : '' }}> {{ @$tag->trans->where('locale', $current_lang)->first()?->title }} </option>
                                                     @endforeach
                                                 </select>
                                             </div>

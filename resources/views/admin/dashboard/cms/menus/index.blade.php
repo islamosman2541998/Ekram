@@ -133,7 +133,7 @@
                                                                                     <label for="example-text-input"
                                                                                         class="col-sm-2 col-form-label">{{ trans('admin.title_in') .  Locale::getDisplayName($locale)}}</label> 
                                                                                     <div class="col-sm-10">
-                                                                                        <input type="text" id="title{{ $key }}" name="{{ $locale }}[title]" value="{{ @$menu != null ? optional( $menu->trans)->where('locale', $locale)->first()->title : old($locale . '.title') }}" class="form-control title" required>
+                                                                                        <input type="text" id="title{{ $key }}" name="{{ $locale }}[title]" value="{{ @$menu != null ? optional( $menu->trans)->where('locale', $locale)->first()?->title : old($locale . '.title') }}" class="form-control title" required>
                                                                                     </div>
                                                                                     @if($errors->has($locale . '.title'))
                                                                                         <span class="missiong-spam">{{ $errors->first($locale . '.title') }}</span>
@@ -145,7 +145,7 @@
                                                                                     <label for="example-text-input"
                                                                                         class="col-sm-2 col-form-label">{{ trans('admin.slug_in') .  Locale::getDisplayName($locale)}}</label>
                                                                                     <div class="col-sm-10">
-                                                                                        <input type="text" id="slug{{ $key }}" name="{{ $locale }}[slug]" value="{{ @$menu != null ? optional( $menu->trans)->where('locale', $locale)->first()->slug : old($locale . '.slug') }}" class="form-control slug" required>
+                                                                                        <input type="text" id="slug{{ $key }}" name="{{ $locale }}[slug]" value="{{ @$menu != null ? optional( $menu->trans)->where('locale', $locale)->first()?->slug : old($locale . '.slug') }}" class="form-control slug" required>
                                                                                     </div>
                                                                                     @if($errors->has($locale . '.slug'))
                                                                                     <span class="missiong-spam">{{ $errors->first($locale . '.slug') }}</span>

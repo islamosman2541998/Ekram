@@ -107,7 +107,7 @@
                                                     <option value="{{ $category->id }}" {{ in_array($category->id , @old('categories')??[] )? 'selected' : '' }}>
 
                                                     {{ str_repeat('ـــ ', $category->level - 1) }}
-                                                    {{ @$category->trans->where('locale', $current_lang)->first()->title }}
+                                                    {{ @$category->trans->where('locale', $current_lang)->first()?->title }}
                                                 </option>
                                                 @endforeach
                                             </select>

@@ -65,7 +65,7 @@
 
 <body>
     @php
-    $adminLoginTheme = json_decode(App\Models\Themes::loginDashboard()->get()->first()->value ?? '');
+    $adminLoginTheme = json_decode(App\Models\Themes::loginDashboard()->get()->first()?->value ?? '');
     @endphp
     <div class="accountbg" style="background:  url('{{ @$adminLoginTheme->background != null ? getImage(@$adminLoginTheme->background) : admin_path('images/cover.jpg') }}');background-size: cover;background-position: center;">
     </div>

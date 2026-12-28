@@ -28,7 +28,7 @@
                                 <div class="row mb-3">
                                     <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.title_in') .   trans('lang.' .Locale::getDisplayName($locale))}}</label>
                                     <div class="col-sm-10">
-                                        <input class="form-control" type="text" name="{{ $locale }}[title]" disabled value="{{ @$service->trans->where('locale',$locale)->first()->title}}" id="title{{ $key }}">
+                                        <input class="form-control" type="text" name="{{ $locale }}[title]" disabled value="{{ @$service->trans->where('locale',$locale)->first()?->title}}" id="title{{ $key }}">
                                     </div>
                                     @if($errors->has( $locale . '.title'))
                                     <span class="missiong-spam">{{ $errors->first( $locale . '.title') }}</span>
@@ -39,7 +39,7 @@
                                 <div class="row mb-3 slug-section">
                                     <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.slug_in') .   trans('lang.' .Locale::getDisplayName($locale))}}</label>
                                     <div class="col-sm-10">
-                                        <input type="text" name="{{ $locale }}[slug]" disabled value="{{ @$service->trans->where('locale',$locale)->first()->slug}}" id="slug{{ $key }}" class="form-control slug" required>
+                                        <input type="text" name="{{ $locale }}[slug]" disabled value="{{ @$service->trans->where('locale',$locale)->first()?->slug}}" id="slug{{ $key }}" class="form-control slug" required>
                                     </div>
                                     @if($errors->has( $locale . '.slug'))
                                     <span class="missiong-spam">{{ $errors->first( $locale . '.slug') }}</span>
@@ -50,7 +50,7 @@
                                 <div class="row mb-3">
                                     <label for="example-text-input" class="col-sm-2 col-form-label"> @lang('admin.description_in') {{trans('lang.' .Locale::getDisplayName($locale))}} </label>
                                     <div class="col-sm-10 mb-2">
-                                        <p>{!! @$service->trans->where('locale',$locale)->first()->description  !!}</p>
+                                        <p>{!! @$service->trans->where('locale',$locale)->first()?->description  !!}</p>
                                     </div>
                                 </div>
 
@@ -58,7 +58,7 @@
                                 <div class="row mb-3">
                                     <label for="example-text-input" class="col-sm-2 col-form-label"> @lang('admin.content_in') {{ trans('lang.' .Locale::getDisplayName($locale)) }} </label>
                                     <div class="col-sm-10 mb-2">
-                                        <p>{!! @$service->trans->where('locale',$locale)->first()->content  !!}</p>
+                                        <p>{!! @$service->trans->where('locale',$locale)->first()?->content  !!}</p>
                                     </div>
                                 </div>
                             </div>
@@ -81,7 +81,7 @@
                                 <div class="row mb-3">
                                     <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.meta_title_in') . trans('lang.' .Locale::getDisplayName($locale)) }}</label>
                                     <div class="col-sm-10">
-                                        <input class="form-control" type="text" name="{{ $locale }}[meta_title]" disabled value="{{ @$service->trans->where('locale',$locale)->first()->meta_title}}" id="title{{ $key }}">
+                                        <input class="form-control" type="text" name="{{ $locale }}[meta_title]" disabled value="{{ @$service->trans->where('locale',$locale)->first()?->meta_title}}" id="title{{ $key }}">
                                     </div>
                                     @if($errors->has( $locale . '.meta_title'))
                                     <span class="missiong-spam">{{ $errors->first( $locale . '.meta_title') }}</span>
@@ -92,7 +92,7 @@
                                 <div class="row mb-3">
                                     <label for="example-text-input" class="col-sm-2 col-form-label"> @lang('admin.meta_description_in') {{ trans('lang.' .Locale::getDisplayName($locale)) }} </label>
                                     <div class="col-sm-10 mb-2">
-                                        <textarea name="{{ $locale }}[meta_description]" class="form-control description" disabled> {{ @$service->trans->where('locale',$locale)->first()->meta_description }} </textarea>
+                                        <textarea name="{{ $locale }}[meta_description]" class="form-control description" disabled> {{ @$service->trans->where('locale',$locale)->first()?->meta_description }} </textarea>
                                         @if($errors->has( $locale . '.meta_description'))
                                         <span class="missiong-spam">{{ $errors->first( $locale . '.meta_description') }}</span>
                                         @endif
@@ -103,7 +103,7 @@
                                 <div class="row mb-3">
                                     <label for="example-text-input" class="col-sm-2 col-form-label"> @lang('admin.meta_key_in') {{ trans('lang.' .Locale::getDisplayName($locale))}} </label>
                                     <div class="col-sm-10 mb-2">
-                                        <textarea name="{{ $locale }}[meta_key]" class="form-control description" disabled> {{ @$service->trans->where('locale',$locale)->first()->meta_key }} </textarea>
+                                        <textarea name="{{ $locale }}[meta_key]" class="form-control description" disabled> {{ @$service->trans->where('locale',$locale)->first()?->meta_key }} </textarea>
                                         @if($errors->has( $locale . '.meta_key'))
                                         <span class="missiong-spam">{{ $errors->first( $locale . '.meta_key') }}</span>
                                         @endif

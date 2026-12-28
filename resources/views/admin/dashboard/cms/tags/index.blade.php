@@ -82,12 +82,12 @@
                             <td>{{ $items->firstItem() + $key  }}</td>
                             <td>
                                 {{-- @foreach($languages as $local)
-                                            {!!   @$item->trans->where('locale',$local)->first()->title   !!} <br>
+                                            {!!   @$item->trans->where('locale',$local)->first()?->title   !!} <br>
                                             @endforeach  --}}
-                                {{ @$item->trans->where('locale',$current_lang)->first()->title }}
+                                {{ @$item->trans->where('locale',$current_lang)->first()?->title }}
                             </td>
                             <td>
-                                {{ substr(removeHTML(  @$item->trans->where('locale',$current_lang)->first()->description),0,30) }}
+                                {{ substr(removeHTML(  @$item->trans->where('locale',$current_lang)->first()?->description),0,30) }}
                             </td>
                             <td>{{ $item->sort }}</td>
                             <td>{{ $item->created_at }}</td>

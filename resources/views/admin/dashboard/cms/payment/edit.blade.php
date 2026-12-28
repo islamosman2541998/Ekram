@@ -52,7 +52,7 @@
                                                 <div class="col-sm-10">
                                                     <input class="form-control" type="text"
                                                         name="{{ $locale }}[title]"
-                                                        value="{{ @$paymentMethod->trans->where('locale', $locale)->first()->title }}"
+                                                        value="{{ @$paymentMethod->trans->where('locale', $locale)->first()?->title }}"
                                                         id="title{{ $key }}">
                                                 </div>
                                                 @if ($errors->has($locale . '.title'))
@@ -68,7 +68,7 @@
                                                     @lang('admin.content_in')
                                                     {{ Locale::getDisplayName($locale) }} </label>
                                                 <div class="mb-2 col-sm-10">
-                                                    <textarea id="content{{ $key }}" name="{{ $locale }}[content]"> {{ @$paymentMethod->trans->where('locale', $locale)->first()->content }} </textarea>
+                                                    <textarea id="content{{ $key }}" name="{{ $locale }}[content]"> {{ @$paymentMethod->trans->where('locale', $locale)->first()?->content }} </textarea>
                                                     @if ($errors->has($locale . '.content'))
                                                         <span
                                                             class="missiong-spam">{{ $errors->first($locale . '.content') }}</span>

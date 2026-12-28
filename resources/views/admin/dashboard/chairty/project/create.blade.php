@@ -190,7 +190,7 @@
                                                     {{-- <option value="" selected disabled>@lang('charityProject.choose_category')   </option> --}}
                                                     @foreach ($categories as $item)
                                                     <option value="{{ $item->id }}" {{ in_array($item->id, old('categories') ?? []) ? 'selected' : '' }}>
-                                                        {{ $item->trans->where('locale', $current_lang)->first()->title }}
+                                                        {{ $item->trans->where('locale', $current_lang)->first()?->title }}
                                                     </option>
                                                     @endforeach
                                                 </select>
@@ -207,7 +207,7 @@
                                                     <option value="" disabled>@lang('charityProject.choose_tag')</option>
                                                     @foreach ($tags as $item)
                                                     <option value="{{ $item->id }}" {{ in_array($item->id, old('tags') ?? []) ? 'selected' : '' }}>
-                                                        {{ $item->trans->where('locale', $current_lang)->first()->title }}
+                                                        {{ $item->trans->where('locale', $current_lang)->first()?->title }}
                                                     </option>
                                                     @endforeach
                                                 </select>

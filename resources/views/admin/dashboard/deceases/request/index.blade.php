@@ -104,7 +104,7 @@
                         <td>{{ $item->name }}</td>
                         <td>{{ $item->mobile }}</td>
                         <td>{{ $item->target_price }}</td>
-                        <td>{{ @$item->project->trans?->where('locale', $current_lang)->first()->title }}</td>
+                        <td>{{ @$item->project->trans?->where('locale', $current_lang)->first()?->title }}</td>
                         <td>{{ $item->deceased_name }}</td>
                         <td>{{ $item->relative_relation }}</td>
                         <td>{{ $item->created_at }}</td>

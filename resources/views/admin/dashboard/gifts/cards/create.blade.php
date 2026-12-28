@@ -32,7 +32,7 @@
                                                 <select class="form-select form-select-sm select2" name="category_id" required>
                                                     <option value="" selected> {{ trans('categories.select_parent') }}</option>
                                                     @foreach ($categories as $category)
-                                                    <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}> {{ str_repeat('ـــ ', $category->level - 1) }} {{ @$category->trans->where('locale',$current_lang)->first()->title }} </option>
+                                                    <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}> {{ str_repeat('ـــ ', $category->level - 1) }} {{ @$category->trans->where('locale',$current_lang)->first()?->title }} </option>
                                                     @endforeach
                                                 </select>
                                             </div>
@@ -48,7 +48,7 @@
                                             <div class="col-sm-12 mt-1">
                                                 <select class="form-select form-select-sm select2" multiple name="occasioins[]">
                                                     @foreach ($occasioins as $occasioin)
-                                                    <option value="{{ $occasioin->id }}" {{in_array($occasioin->id,  old('occasioins')??[]) ? 'selected' : '' }}> {{ @$occasioin->trans->where('locale',$current_lang)->first()->title }} </option>
+                                                    <option value="{{ $occasioin->id }}" {{in_array($occasioin->id,  old('occasioins')??[]) ? 'selected' : '' }}> {{ @$occasioin->trans->where('locale',$current_lang)->first()?->title }} </option>
                                                     @endforeach
                                                 </select>
                                             </div>

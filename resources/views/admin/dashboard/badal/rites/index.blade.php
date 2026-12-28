@@ -31,7 +31,7 @@
                         <option value="" selected>@lang('rites.project')</option>
                         @foreach ($projects as $item)
                             <option value="{{ $item->id }}" {{ old('project_id') == $item->id ? 'selected' : '' }}>
-                                {{ $item->trans->where('locale', $current_lang)->first()->title }}
+                                {{ $item->trans->where('locale', $current_lang)->first()?->title }}
                             </option>
                         @endforeach
                     </select>
@@ -87,10 +87,10 @@
                         </td>
                         <td>{{ $items->firstItem() + $key  }}</td>
                         <td>
-                            {{ @$item->trans->where('locale',$current_lang)->first()->title}}
+                            {{ @$item->trans->where('locale',$current_lang)->first()?->title}}
                         </td>
                         <td>{{ $item->sort }}</td>
-                        <td>{{ @ $item->project ? $item->project->trans->where('locale',$current_lang)->first()->title : ""}}</td>
+                        <td>{{ @ $item->project ? $item->project?->trans->where('locale',$current_lang)->first()?->title : ""}}</td>
                         <td>
                             @if($item->image != null)
                             <img src="{{ getImageThumb($item->image) }}" alt="" width="60">

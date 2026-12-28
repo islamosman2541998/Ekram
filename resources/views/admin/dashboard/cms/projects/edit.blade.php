@@ -34,7 +34,7 @@
                                     <div class="row mb-3">
                                         <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.title_in') .   trans('lang.' .Locale::getDisplayName($locale)) }}</label>
                                         <div class="col-sm-10">
-                                            <input class="form-control" type="text" name="{{ $locale }}[title]" value="{{ @$project->trans->where('locale', $locale)->first()->title }}" id="title{{ $key }}">
+                                            <input class="form-control" type="text" name="{{ $locale }}[title]" value="{{ @$project->trans->where('locale', $locale)->first()?->title }}" id="title{{ $key }}">
                                         </div>
                                         @if ($errors->has($locale . '.title'))
                                         <span class="missiong-spam">{{ $errors->first($locale . '.title') }}</span>
@@ -117,7 +117,7 @@
                                                 <select class="form-select" name="portfolio_id">
                                                     <option value="" disabled selected> {{ trans('admin.please_select') }}</option>
                                                     @foreach ($portfolios as $portfolio)
-                                                    <option value="{{ $portfolio->id }}" {{ $project->portfolio_id == $portfolio->id ? 'selected' : '' }}> {{ @$portfolio->trans->where('locale', $current_lang)->first()->title }} </option>
+                                                    <option value="{{ $portfolio->id }}" {{ $project->portfolio_id == $portfolio->id ? 'selected' : '' }}> {{ @$portfolio->trans->where('locale', $current_lang)->first()?->title }} </option>
                                                     @endforeach
                                                 </select>
                                             </div>

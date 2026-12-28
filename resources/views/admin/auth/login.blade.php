@@ -22,7 +22,7 @@
 
 <body>
     @php
-    $adminLoginTheme = json_decode(App\Models\Themes::loginDashboard()->get()->first()->value ?? '');
+    $adminLoginTheme = json_decode(App\Models\Themes::loginDashboard()->get()->first()?->value ?? '');
     @endphp
     <div class="wrapper">
         <div class="section-authentication-cover">

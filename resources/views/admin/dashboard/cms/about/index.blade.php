@@ -30,7 +30,7 @@
                                     <div class="row mb-3">
                                         <label class="col-sm-12 col-form-label">{{ trans('admin.title_in') . trans('lang.' . Locale::getDisplayName($locale)) }}</label>
                                         <div class="col-sm-12">
-                                            <input class="form-control" type="text" name="{{ $locale }}[title]" value="{{ @$about?->trans->where('locale', $locale)->first()->title }}">
+                                            <input class="form-control" type="text" name="{{ $locale }}[title]" value="{{ @$about?->trans->where('locale', $locale)->first()?->title }}">
                                         </div>
                                         @if ($errors->has($locale . '.title'))
                                         <span class="missiong-spam">{{ $errors->first($locale . '.title') }}</span>
@@ -41,7 +41,7 @@
                                     <div class="row mb-3">
                                         <label class="col-sm-12 col-form-label">{{ trans('admin.description_in') . trans('lang.' . Locale::getDisplayName($locale)) }}</label>
                                         <div class="col-sm-12 mb-2">
-                                            <textarea id="description{{ $key }}" name="{{ $locale }}[description]" class="form-control" rows="5">{{ @$about?->trans->where('locale', $locale)->first()->description }}</textarea>
+                                            <textarea id="description{{ $key }}" name="{{ $locale }}[description]" class="form-control" rows="5">{{ @$about?->trans->where('locale', $locale)->first()?->description }}</textarea>
                                             @if ($errors->has($locale . '.description'))
                                             <span class="missiong-spam">{{ $errors->first($locale . '.description') }}</span>
                                             @endif
@@ -75,7 +75,7 @@
                                     <div class="row mb-3">
                                         <label class="col-sm-12 col-form-label">{{ trans('admin.mission_title_in') . trans('lang.' . Locale::getDisplayName($locale)) }}</label>
                                         <div class="col-sm-12">
-                                            <input class="form-control" type="text" name="{{ $locale }}[mission_title]" value="{{ @$about?->trans->where('locale', $locale)->first()->mission_title }}">
+                                            <input class="form-control" type="text" name="{{ $locale }}[mission_title]" value="{{ @$about?->trans->where('locale', $locale)->first()?->mission_title }}">
                                         </div>
                                         @if ($errors->has($locale . '.mission_title'))
                                         <span class="missiong-spam">{{ $errors->first($locale . '.mission_title') }}</span>
@@ -86,7 +86,7 @@
                                     <div class="row mb-3">
                                         <label class="col-sm-12 col-form-label">{{ trans('admin.mission_description_in') . trans('lang.' . Locale::getDisplayName($locale)) }}</label>
                                         <div class="col-sm-12 mb-2">
-                                            <textarea id="mission_description{{ $key }}" name="{{ $locale }}[mission_description]" class="form-control" rows="5">{{ @$about?->trans->where('locale', $locale)->first()->mission_description }}</textarea>
+                                            <textarea id="mission_description{{ $key }}" name="{{ $locale }}[mission_description]" class="form-control" rows="5">{{ @$about?->trans->where('locale', $locale)->first()?->mission_description }}</textarea>
                                             @if ($errors->has($locale . '.mission_description'))
                                             <span class="missiong-spam">{{ $errors->first($locale . '.mission_description') }}</span>
                                             @endif
@@ -120,7 +120,7 @@
                                     <div class="row mb-3">
                                         <label class="col-sm-12 col-form-label">{{ trans('admin.vision_title_in') . trans('lang.' . Locale::getDisplayName($locale)) }}</label>
                                         <div class="col-sm-12">
-                                            <input class="form-control" type="text" name="{{ $locale }}[vision_title]" value="{{ @$about?->trans->where('locale', $locale)->first()->vision_title }}">
+                                            <input class="form-control" type="text" name="{{ $locale }}[vision_title]" value="{{ @$about?->trans->where('locale', $locale)->first()?->vision_title }}">
                                         </div>
                                         @if ($errors->has($locale . '.vision_title'))
                                         <span class="missiong-spam">{{ $errors->first($locale . '.vision_title') }}</span>
@@ -131,7 +131,7 @@
                                     <div class="row mb-3">
                                         <label class="col-sm-12 col-form-label">{{ trans('admin.vision_description_in') . trans('lang.' . Locale::getDisplayName($locale)) }}</label>
                                         <div class="col-sm-12 mb-2">
-                                            <textarea id="vision_description{{ $key }}" name="{{ $locale }}[vision_description]" class="form-control" rows="5">{{ @$about?->trans->where('locale', $locale)->first()->vision_description }}</textarea>
+                                            <textarea id="vision_description{{ $key }}" name="{{ $locale }}[vision_description]" class="form-control" rows="5">{{ @$about?->trans->where('locale', $locale)->first()?->vision_description }}</textarea>
                                             @if ($errors->has($locale . '.vision_description'))
                                             <span class="missiong-spam">{{ $errors->first($locale . '.vision_description') }}</span>
                                             @endif
@@ -165,7 +165,7 @@
                                     <div class="row mb-3">
                                         <label class="col-sm-12 col-form-label">{{ trans('admin.values_title_in') . trans('lang.' . Locale::getDisplayName($locale)) }}</label>
                                         <div class="col-sm-12">
-                                            <input class="form-control" type="text" name="{{ $locale }}[values_title]" value="{{ @$about?->trans->where('locale', $locale)->first()->values_title }}">
+                                            <input class="form-control" type="text" name="{{ $locale }}[values_title]" value="{{ @$about?->trans->where('locale', $locale)->first()?->values_title }}">
                                         </div>
                                         @if ($errors->has($locale . '.values_title'))
                                         <span class="missiong-spam">{{ $errors->first($locale . '.values_title') }}</span>
@@ -176,7 +176,7 @@
                                     <div class="row mb-3">
                                         <label class="col-sm-12 col-form-label">{{ trans('admin.values_description_in') . trans('lang.' . Locale::getDisplayName($locale)) }}</label>
                                         <div class="col-sm-12 mb-2">
-                                            <textarea id="values_description{{ $key }}" name="{{ $locale }}[values_description]" class="form-control" rows="5">{{ @$about?->trans->where('locale', $locale)->first()->values_description }}</textarea>
+                                            <textarea id="values_description{{ $key }}" name="{{ $locale }}[values_description]" class="form-control" rows="5">{{ @$about?->trans->where('locale', $locale)->first()?->values_description }}</textarea>
                                             @if ($errors->has($locale . '.values_description'))
                                             <span class="missiong-spam">{{ $errors->first($locale . '.values_description') }}</span>
                                             @endif

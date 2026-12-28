@@ -30,7 +30,7 @@
                                     <div class="row mb-3">
                                         <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.title_in') . trans('lang.' .Locale::getDisplayName($locale)) }}</label>
                                         <div class="col-sm-10">
-                                            <input class="form-control" type="text" name="{{ $locale }}[title]" value="{{ @$rites->trans->where('locale', $locale)->first()->title }}">
+                                            <input class="form-control" type="text" name="{{ $locale }}[title]" value="{{ @$rites->trans->where('locale', $locale)->first()?->title }}">
                                         </div>
                                         @if ($errors->has($locale . '.title'))
                                         <span class="missiong-spam">{{ $errors->first($locale . '.title') }}</span>
@@ -78,7 +78,7 @@
                                                 <option value="" selected disabled> @lang('rites.project') </option>
                                                 @foreach ($badalProject as $item)
                                                 <option value="{{ $item->id }}" {{ $rites->project_id == $item->id ? 'selected' : '' }}>
-                                                    {{ $item->trans->where('locale', $current_lang)->first()->title }}
+                                                    {{ $item->trans->where('locale', $current_lang)->first()?->title }}
                                                 </option>
                                                 @endforeach
                                             </select>

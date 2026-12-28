@@ -128,7 +128,7 @@
                                     <label class="col-sm-3 col-form-label">@lang('decease.project')</label>
                                     <div class="col-sm-8 mt-1">
                                         <a href="{{ route('admin.charity.projects.show', $decease->project->id) }}" target="_blank">
-                                            <p>{{ @$decease->Project->trans?->where('locale',$current_lang)->first()->title }}</p>
+                                            <p>{{ @$decease->Project->trans?->where('locale',$current_lang)->first()?->title }}</p>
                                         </a>
                                     </div>
                                 </div>

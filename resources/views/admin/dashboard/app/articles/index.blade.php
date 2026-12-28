@@ -94,7 +94,7 @@
                             </td>
                             <td>{{ $item->sort }}</td>
                         
-                            <td>{{ @ $item->section ? $item->section->trans->title : ""}}</td>
+                            <td>{{ @ $item->section ? $item->section?->trans->title : ""}}</td>
                             <td>{{ $item->created_at }}</td>
                             <td>{{ $item->updated_at }}</td>
                             <td>

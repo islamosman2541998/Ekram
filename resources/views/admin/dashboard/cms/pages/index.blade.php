@@ -77,11 +77,14 @@
 
                                     <th scope="row">{{ $items->firstItem() + $key }}</th>
                                     <td>
-                                        {{ $item->trans->where('locale', $current_lang)->first()->title }}
+                                        @php
+                                            $itemTrans = $item->trans->where('locale', $current_lang)->first() ?? $item->trans->first();
+                                        @endphp
+                                        {{ $itemTrans?->title ?? '-' }}
                                     </td>
 
                                     <td>
-                                        {{ substr(removeHTML(@$item->trans->where('locale', $current_lang)->first()->content), 0, 30) }}
+                                        {{ substr(removeHTML($itemTrans?->content ?? ''), 0, 30) }}
                                     </td>
                                     <td>
                                         <a href="{{ getImage($item->image) }}" target="_blank"> <img

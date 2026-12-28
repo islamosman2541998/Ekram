@@ -1,6 +1,6 @@
 @extends('admin.app')
 @section('title', trans('attribute.edit_attribute'))
-@section('title_page', trans('attribute.edit', ['name' => @$attributes->trans->where('locale',$current_lang)->first()->title]) )
+@section('title_page', trans('attribute.edit', ['name' => @$attributes->trans->where('locale',$current_lang)->first()?->title]) )
 
 @section('content')
 
@@ -11,7 +11,7 @@
             <div class="col-12 m-3">
                 <div class="row mb-3 text-end">
                     <div>
-                        <a href="{{ route('admin.eccommerce.attributes.index', $attributes->attributeSet->first()->id) }}" class="btn btn-outline-primary waves-effect waves-light ml-3">@lang('button.cancel')</a>
+                        <a href="{{ route('admin.eccommerce.attributes.index', $attributes->attributeSet->first()?->id) }}" class="btn btn-outline-primary waves-effect waves-light ml-3">@lang('button.cancel')</a>
                     </div>
                 </div>
                 <div class="card">
@@ -38,7 +38,7 @@
                                                     <div class="row mb-3">
                                                         <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.title_in') . trans('lang.' . Locale::getDisplayName($locale)) }}</label>
                                                         <div class="col-sm-10">
-                                                            <input class="form-control" type="text" name="{{ $locale }}[title]" value="{{ $attributes->trans->where('locale', $current_lang)->first()->title}}" id="title{{ $key }}">
+                                                            <input class="form-control" type="text" name="{{ $locale }}[title]" value="{{ $attributes->trans->where('locale', $current_lang)->first()?->title}}" id="title{{ $key }}">
                                                         </div>
                                                         @if ($errors->has($locale . '.title'))
                                                         <span class="missiong-spam">{{ $errors->first($locale . '.title') }}</span>
@@ -52,7 +52,7 @@
                                                         </label>
 
                                                         <div class="col-sm-10">
-                                                            <input type="text" id="slug{{ $key }}" name="{{ $locale }}[slug]" value="{{ $attributes->trans->where('locale', $current_lang)->first()->slug }}" class="form-control slug" required>
+                                                            <input type="text" id="slug{{ $key }}" name="{{ $locale }}[slug]" value="{{ $attributes->trans->where('locale', $current_lang)->first()?->slug }}" class="form-control slug" required>
                                                             @if ($errors->has($locale . '.slug'))
                                                             <span class="missiong-spam">{{ $errors->first($locale . '.slug') }}</span>
                                                             @endif

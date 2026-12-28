@@ -33,7 +33,7 @@
                                         <div class="row mb-3">
                                             <label for="example-text-input" class="col-sm-12 col-form-label">{{ trans('admin.title_in') . trans('lang.' .Locale::getDisplayName($locale)) }}</label>
                                             <div class="col-sm-12">
-                                                <input type="text" id="title{{ $key }}" name="{{ $locale }}[title]" value="{{ @$item->trans->where('locale',$locale)->first()->title}}" class="form-control" required>
+                                                <input type="text" id="title{{ $key }}" name="{{ $locale }}[title]" value="{{ @$item->trans->where('locale',$locale)->first()?->title}}" class="form-control" required>
                                                 @if($errors->has($locale .'.title'))
                                                 <span class="missiong-spam">{{ $errors->first($locale . '.title') }}</span>
                                                 @endif

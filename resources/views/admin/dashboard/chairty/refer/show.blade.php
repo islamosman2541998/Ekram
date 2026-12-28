@@ -68,12 +68,12 @@
                                                     {{-- <ul class="list- mb-2">
                                                         @foreach ($refer->managers as $manager)
                                                             <li class="mb-2">
-                                                                <strong>{{$refer->manager->first()->name }}</strong>
+                                                                <strong>{{$refer->manager->first()?->name }}</strong>
                                                             </li>
                                                         @endforeach
                                                     </ul> --}}
                                                     <li class="mb-2">
-                                                        <strong>{{ $refer->managers->first()->name }}</strong>
+                                                        <strong>{{ $refer->managers->first()?->name }}</strong>
 
                                                     </li>
                                                 @else

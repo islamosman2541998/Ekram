@@ -92,8 +92,8 @@
                     </td>
                     <td>{{ $loop->iteration }}</td>
                     <td> <a href="{{ getImage($item->logo) }}" target="_blank"> <img src="{{ getImageThumb($item->logo) }}" alt="" style="width: 50px"></a> </td>
-                    <td>{{ $item->trans->where('locale', $current_lang)->first()->title }}</td>
-                    {{-- <td>{{ substr(removeHTML($item->trans->where('locale', $current_lang)->first()->description), 0, 30) }} --}}
+                    <td>{{ $item->trans->where('locale', $current_lang)->first()?->title }}</td>
+                    {{-- <td>{{ substr(removeHTML($item->trans->where('locale', $current_lang)->first()?->description), 0, 30) }} --}}
                     </td>
                     <td>{{ $item->responsible_person }}</td>
 

@@ -96,7 +96,7 @@
                                 <td>{{ $loop->iteration }}</td>
                                 <td>
                                     @foreach ($languages as $local)
-                                        {{ @$item->trans->where('locale', $local)->first()->title }} <br>
+                                        {{ @$item->trans->where('locale', $local)->first()?->title }} <br>
                                     @endforeach
                                 </td>
                                 <td>{{ $item->created_at }}</td>

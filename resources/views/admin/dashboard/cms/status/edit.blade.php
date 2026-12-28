@@ -31,7 +31,7 @@
                                     <div class="mb-3 row">
                                         <label for="example-text-input" class="col-sm-12 col-form-label">{{ trans('admin.title_in') . Locale::getDisplayName($locale) }}</label>
                                         <div class="col-sm-12">
-                                            <input class="form-control" type="text" name="{{ $locale }}[title]" value="{{ $status->trans->where('locale',$locale)->first()->title }}" id="title{{ $key }}">
+                                            <input class="form-control" type="text" name="{{ $locale }}[title]" value="{{ $status->trans->where('locale',$locale)->first()?->title }}" id="title{{ $key }}">
                                         </div>
                                         @if ($errors->has($locale . '.title'))
                                         <span class="missiong-spam">{{ $errors->first($locale . '.title') }}</span>
@@ -42,7 +42,7 @@
                                     <div class="mb-3 row slug-section">
                                         <label for="example-text-input" class="col-sm-12 col-form-label"> @lang('admin.' . $locale . '.slug') </label>
                                         <div class="col-sm-12">
-                                            <input type="text" id="slug{{ $key }}" name="{{ $locale }}[slug]" value="{{$status->trans->where('locale',$locale)->first()->slug }}" class="form-control slug" required>
+                                            <input type="text" id="slug{{ $key }}" name="{{ $locale }}[slug]" value="{{$status->trans->where('locale',$locale)->first()?->slug }}" class="form-control slug" required>
                                             @if($errors->has($locale .'.slug'))
                                             <span class="missiong-spam">{{ $errors->first($locale . '.slug') }}</span>
                                             @endif
@@ -56,7 +56,7 @@
                                         <label for="example-text-input" class="col-sm-12 col-form-label"> @lang('admin.description_in')
                                             {{ Locale::getDisplayName($locale) }} </label>
                                         <div class="mb-3 col-sm-12">
-                                            <textarea id="description{{ $key }}" name="{{ $locale }}[description]"> {{ $status->trans->where('locale',$locale)->first()->description }} </textarea>
+                                            <textarea id="description{{ $key }}" name="{{ $locale }}[description]"> {{ $status->trans->where('locale',$locale)->first()?->description }} </textarea>
                                             @if ($errors->has($locale . '.description'))
                                             <span class="missiong-spam">{{ $errors->first($locale . '.description') }}</span>
                                             @endif

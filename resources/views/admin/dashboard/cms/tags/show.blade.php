@@ -35,7 +35,7 @@
                                         <div class="row mb-3">
                                             <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.title_in') .  trans('lang.' .Locale::getDisplayName($locale)) }}</label>
                                             <div class="col-sm-10">
-                                                <input class="form-control" type="text" name="{{ $locale }}[title]" disabled value="{{ $tag->trans->where('locale',$locale)->first()->title }}" id="title{{ $key }}">
+                                                <input class="form-control" type="text" name="{{ $locale }}[title]" disabled value="{{ $tag->trans->where('locale',$locale)->first()?->title }}" id="title{{ $key }}">
                                             </div>
                                             @if($errors->has( $locale . '.title'))
                                             <span class="missiong-spam">{{ $errors->first( $locale . '.title') }}</span>
@@ -46,7 +46,7 @@
                                         <div class="row mb-3 slug-section">
                                             <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.slug_in') .  trans('lang.' .Locale::getDisplayName($locale))}}</label>
                                             <div class="col-sm-10">
-                                                <input type="text" name="{{ $locale }}[slug]" disabled value="{{ $tag->trans->where('locale',$locale)->first()->slug}}" id="slug{{ $key }}" class="form-control slug" required>
+                                                <input type="text" name="{{ $locale }}[slug]" disabled value="{{ $tag->trans->where('locale',$locale)->first()?->slug}}" id="slug{{ $key }}" class="form-control slug" required>
                                             </div>
                                             @if($errors->has( $locale . '.slug'))
                                             <span class="missiong-spam">{{ $errors->first( $locale . '.slug') }}</span>

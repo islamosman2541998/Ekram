@@ -28,7 +28,7 @@
                                  <div class="row mb-3">
                                     <div class="col-12">
                                         <label class="col-md-3 col-form-label" for="available"> @lang('gifts.category')</label>
-                                        <span class="badge bg-primary">{{ @$item->category?->trans->where('locale',$current_lang)->first()->title?? "__"  }}</span>
+                                        <span class="badge bg-primary">{{ @$item->category?->trans->where('locale',$current_lang)->first()?->title?? "__"  }}</span>
                                     </div>
                                 </div>
 
@@ -37,7 +37,7 @@
                                     <div class="col-12">
                                         <label class="col-md-3 col-form-label" for="available"> @lang('gifts.occasions')</label>
                                         @forelse ($item->occasioins as $occasioin)
-                                        <span class="badge bg-primary">{{ @$occasioin?->trans->where('locale',$current_lang)->first()->title  }}</span>
+                                        <span class="badge bg-primary">{{ @$occasioin?->trans->where('locale',$current_lang)->first()?->title  }}</span>
                                             
                                         @empty
                                             <span>__</span>

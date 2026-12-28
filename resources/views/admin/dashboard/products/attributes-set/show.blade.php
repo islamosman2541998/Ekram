@@ -1,7 +1,7 @@
 @extends('admin.app')
 
 @section('title', trans('attribute.show_attribute'))
-@section('title_page', trans('attribute.show', ['name' => @$items->trans->where('locale',$current_lang)->first()->title]) )
+@section('title_page', trans('attribute.show', ['name' => @$items->trans->where('locale',$current_lang)->first()?->title]) )
 @section('content')
 
     <div class="container-fluid">
@@ -51,7 +51,7 @@
                                                                 <div class="col-sm-10">
                                                                     <input class="form-control" type="text"
                                                                         name="{{ $locale }}[title]"
-                                                                        value="{{ @$items->trans->where('locale', $locale)->first()->title }}" disabled
+                                                                        value="{{ @$items->trans->where('locale', $locale)->first()?->title }}" disabled
                                                                         id="title{{ $key }}">
                                                                 </div>
                                                                 @if ($errors->has($locale . '.title'))
@@ -70,7 +70,7 @@
                                                                 <div class="col-sm-10">
                                                                     <input type="text" id="slug{{ $key }}" disabled
                                                                         name="{{ $locale }}[slug]"
-                                                                        value="{{ @$items->trans->where('locale', $locale)->first()->slug }}"class="form-control slug"
+                                                                        value="{{ @$items->trans->where('locale', $locale)->first()?->slug }}"class="form-control slug"
                                                                         required>
                                                                     @if ($errors->has($locale . '.slug'))
                                                                         <span

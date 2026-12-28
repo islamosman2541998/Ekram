@@ -1,7 +1,7 @@
 @extends('admin.app')
 
 @section('title', trans('menus.edit_menus'))
-{{-- @section('title_page', trans('menus.edit', ['name' => @$menu->trans->where('locale',$current_lang)->first()->title]) ) --}}
+{{-- @section('title_page', trans('menus.edit', ['name' => @$menu->trans->where('locale',$current_lang)->first()?->title]) ) --}}
 @section('title_page', trans('admin.menus'))
 @section('title_route', route('admin.menus.index') )
 @section('button_page')
@@ -41,7 +41,7 @@
                                             <div class="row mb-3">
                                                 <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.title_in') .trans('lang.' .Locale::getDisplayName($locale)) }}</label>
                                                 <div class="col-sm-10">
-                                                    <input class="form-control title" type="text" name="{{ $locale }}[title]" value="{{ $menu->trans->where('locale',$locale)->first()->title }}" id="title{{ $key }}">
+                                                    <input class="form-control title" type="text" name="{{ $locale }}[title]" value="{{ $menu->trans->where('locale',$locale)->first()?->title }}" id="title{{ $key }}">
 
                                                 </div>
                                                 @if ($errors->has($locale . '.title'))
@@ -53,7 +53,7 @@
                                             <div class="row mb-3 slug-section">
                                                 <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.slug_in') . trans('lang.' .Locale::getDisplayName($locale)) }}</label>
                                                 <div class="col-sm-10">
-                                                    <input type="text" name="{{ $locale }}[slug]" value="{{ $menu->trans->where('locale',$locale)->first()->slug }}" id="slug{{ $key }}" class="form-control slug" required>
+                                                    <input type="text" name="{{ $locale }}[slug]" value="{{ $menu->trans->where('locale',$locale)->first()?->slug }}" id="slug{{ $key }}" class="form-control slug" required>
                                                 </div>
                                                 @if ($errors->has($locale . '.slug'))
                                                 <span class="missiong-spam">{{ $errors->first($locale . '.slug') }}</span>
@@ -107,7 +107,7 @@
                                                             @foreach ($menus as $menuItem)
                                                             <option value="{{ $menuItem->id }}" {{ $menuItem->id == $menu->parent_id ? 'selected' : '' }}>
                                                                 {{ str_repeat('ـــ ', $menuItem->level - 1) }}
-                                                                {{ @$menuItem->trans->where('locale',$current_lang)->first()->title }} </option>
+                                                                {{ @$menuItem->trans->where('locale',$current_lang)->first()?->title }} </option>
                                                             @endforeach
                                                         </select>
                                                         @error('parent_id')

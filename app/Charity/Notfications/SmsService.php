@@ -40,20 +40,12 @@ class SmsService
 public function send()
 {
     $settings = SettingSingleton::getInstance();
-    $gateurl = $settings->getExternalConnectionData('sms_gateurl');
     $bearer = $settings->getExternalConnectionData('sms_password');
     $sender = $settings->getExternalConnectionData('sms_sender_name');
 
-    Log::info('SMS Request', [
-        'gateurl' => $gateurl,
-        'sender'  => $sender,
-        'mobile'  => $this->mobile,
-        'msg'     => $this->msg,
-    ]);
-
     $response = Http::withHeaders([
         'Authorization' => 'Bearer ' . $bearer,
-    ])->post($gateurl, [
+    ])->post('https://api.taqnyat.sa/v1/messages', [
         'recipients' => [$this->mobile],
         'body'       => $this->msg,
         'sender'     => $sender,

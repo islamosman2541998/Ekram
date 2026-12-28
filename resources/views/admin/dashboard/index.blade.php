@@ -222,7 +222,7 @@
             <ul class="list-group list-group-flush">
                 @forelse($topProjects as $key => $item)
                     <li class="list-group-item d-flex bg-transparent justify-content-between align-items-center border-top">
-                        {{ @$item->project->trans?->first()->title }}
+                        {{ @$item->project->trans?->first()?->title }}
                         <span class="badge bg-{{ $colors[$key % count($colors)] }} rounded-pill"> {{$item->order_qty}} </span>
                     </li>
                 @empty
@@ -492,7 +492,7 @@
 
 @php
     foreach ($topProjects as $key => $topProject) {
-        $topProjectsTrans[] = @$topProject->project->trans?->first()->title;
+        $topProjectsTrans[] = @$topProject->project->trans?->first()?->title;
     }
     $statusArr = [
         '0' => __('Pending'),

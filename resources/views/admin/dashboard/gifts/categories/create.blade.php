@@ -70,7 +70,7 @@
                                                 <select class="form-select form-select-sm select2" name="parent_id">
                                                     <option value="" selected> {{ trans('categories.select_parent') }}</option>
                                                     @foreach ($categories as $category)
-                                                    <option value="{{ $category->id }}" {{ old('parent_id') == $category->id ? 'selected' : '' }}> {{ str_repeat('ـــ ', $category->level - 1) }} {{ @$category->trans->where('locale',$current_lang)->first()->title }} </option>
+                                                    <option value="{{ $category->id }}" {{ old('parent_id') == $category->id ? 'selected' : '' }}> {{ str_repeat('ـــ ', $category->level - 1) }} {{ @$category->trans->where('locale',$current_lang)->first()?->title }} </option>
                                                     @endforeach
                                                 </select>
                                             </div>

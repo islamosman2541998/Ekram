@@ -70,7 +70,7 @@
                         <a href="{{getImage($item->image)}}" target="_blank"> <img src="{{getImageThumb($item->image)}}" alt="" style="width: 50px"></a>
                     </td>
                     <td>
-                        {{ @$item->trans?->where('locale',$current_lang)->first()->title}}
+                        {{ @$item->trans?->where('locale',$current_lang)->first()?->title}}
                     </td>
                     <td>{{ $item->url == 'javascript:void(0)'?'': $item->url  }}</td>
                     <td>{{ $item->created_at }}</td>

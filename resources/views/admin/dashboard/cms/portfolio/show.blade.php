@@ -32,7 +32,7 @@
                                 <div class="row mb-3">
                                     <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.title_in') .   trans('lang.' .Locale::getDisplayName($locale)) }}</label>
                                     <div class="col-sm-10">
-                                        <input class="form-control" type="text" name="{{ $locale }}[title]" disabled value="{{ @$portfolio->trans->where('locale', $locale)->first()->title }}" id="title{{ $key }}">
+                                        <input class="form-control" type="text" name="{{ $locale }}[title]" disabled value="{{ @$portfolio->trans->where('locale', $locale)->first()?->title }}" id="title{{ $key }}">
                                     </div>
                                 </div>
 
@@ -40,7 +40,7 @@
                                 <div class="row mb-3">
                                     <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.description_in') . trans('lang.' .Locale::getDisplayName($locale)) }} </label>
                                     <div class="col-sm-10 mb-2">
-                                        <p>{!! @$portfolio->trans->where('locale',$locale)->first()->description !!}</p>
+                                        <p>{!! @$portfolio->trans->where('locale',$locale)->first()?->description !!}</p>
                                     </div>
                                 </div>
                             </div>
@@ -71,7 +71,7 @@
                                 <div class="row mb-3">
                                     <div class="col-12">
                                         <label class="col-md-3 col-form-label" for="available"> @lang('tags.tags')</label>
-                                        <span class="badge bg-primary">{{ @$portfolio->tag ?@$portfolio->tag->trans->where('locale',$current_lang)->first()->title: "__"  }}</span>
+                                        <span class="badge bg-primary">{{ @$portfolio->tag ?@$portfolio->tag?->trans->where('locale',$current_lang)->first()?->title: "__"  }}</span>
                                     </div>
                                 </div>
 

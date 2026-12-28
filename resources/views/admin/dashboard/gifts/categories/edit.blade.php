@@ -33,7 +33,7 @@
                                         <div class="row mb-3">
                                             <label for="example-text-input" class="col-sm-12 col-form-label">{{ trans('admin.title_in') . trans('lang.' .Locale::getDisplayName($locale)) }}</label>
                                             <div class="col-sm-12">
-                                                <input type="text" id="title{{ $key }}" name="{{ $locale }}[title]" value="{{ @$item->trans->where('locale',$locale)->first()->title}}" class="form-control" required>
+                                                <input type="text" id="title{{ $key }}" name="{{ $locale }}[title]" value="{{ @$item->trans->where('locale',$locale)->first()?->title}}" class="form-control" required>
                                                 @if($errors->has($locale .'.title'))
                                                 <span class="missiong-spam">{{ $errors->first($locale . '.title') }}</span>
                                                 @endif
@@ -67,7 +67,7 @@
                                                 <select class="form-select form-select-sm select2" name="parent_id">
                                                     <option value="" selected> {{ trans('categories.select_parent') }}</option>
                                                     @foreach ($categories as $category)
-                                                    <option value="{{ $category->id }}" {{ $item->parent_id == $category->id ? 'selected' : '' }}> {{ str_repeat('ـــ ', $category->level - 1) }} {{ @$category->trans->where('locale',$current_lang)->first()->title }} </option>
+                                                    <option value="{{ $category->id }}" {{ $item->parent_id == $category->id ? 'selected' : '' }}> {{ str_repeat('ـــ ', $category->level - 1) }} {{ @$category->trans->where('locale',$current_lang)->first()?->title }} </option>
                                                     @endforeach
                                                 </select>
                                             </div>

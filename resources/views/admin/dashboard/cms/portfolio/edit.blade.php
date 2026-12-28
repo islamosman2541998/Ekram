@@ -35,7 +35,7 @@
                                     <div class="row mb-3">
                                         <label for="example-text-input" class="col-sm-12 col-form-label">{{ trans('admin.title_in') .   trans('lang.' .Locale::getDisplayName($locale)) }}</label>
                                         <div class="col-sm-12">
-                                            <input class="form-control" type="text" name="{{ $locale }}[title]" value="{{ @$portfolio->trans->where('locale', $locale)->first()->title }}" id="title{{ $key }}">
+                                            <input class="form-control" type="text" name="{{ $locale }}[title]" value="{{ @$portfolio->trans->where('locale', $locale)->first()?->title }}" id="title{{ $key }}">
                                         </div>
                                         @if ($errors->has($locale . '.title'))
                                         <span class="missiong-spam">{{ $errors->first($locale . '.title') }}</span>
@@ -46,7 +46,7 @@
                                     <div class="row mb-3">
                                         <label for="example-text-input" class="col-sm-12 col-form-label">{{ trans('admin.description_in') . trans('lang.' .Locale::getDisplayName($locale)) }} </label>
                                         <div class="col-sm-12 mb-2">
-                                            <textarea id="description{{ $key }}" name="{{ $locale }}[description]"> {{ @$portfolio->trans->where('locale',$locale)->first()->description }} </textarea>
+                                            <textarea id="description{{ $key }}" name="{{ $locale }}[description]"> {{ @$portfolio->trans->where('locale',$locale)->first()?->description }} </textarea>
                                             @if($errors->has( $locale . '.description'))
                                             <span class="missiong-spam">{{ $errors->first( $locale . '.description') }}</span>
                                             @endif
@@ -103,7 +103,7 @@
                                                 <select class="form-select form-select-sm select2" name="tag_id">
                                                     <option value="" disabled selected> {{ trans('tags.tags') }}</option>
                                                     @foreach ($tags as $tag)
-                                                    <option value="{{ $tag->id }}" {{ $portfolio->tag_id == $tag->id ? 'selected' : '' }}> {{ @$tag->trans->where('locale', $current_lang)->first()->title }} </option>
+                                                    <option value="{{ $tag->id }}" {{ $portfolio->tag_id == $tag->id ? 'selected' : '' }}> {{ @$tag->trans->where('locale', $current_lang)->first()?->title }} </option>
                                                     @endforeach
                                                 </select>
                                             </div>
