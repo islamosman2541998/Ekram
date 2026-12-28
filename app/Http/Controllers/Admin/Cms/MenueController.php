@@ -178,35 +178,32 @@ class MenueController extends Controller
     {
         $name = $request->name;
         $res = [];
-        if ($name == UrlTypesEnum::PAGES) {
-            $items = Pages::query()->with('trans')->active()->get(['id']);
+
+        // Build "/prefix/slug" links, skipping records that have no translation/slug
+        // (a record without a translation in the current locale used to crash the whole request).
+        $buildUrls = function ($items, string $prefix) use (&$res) {
             foreach ($items as $item) {
-                $res[] =  '/pages/' . $item->trans->where("locale", app()->getLocale())->first()->slug;
+                $trans = $item->trans->where('locale', app()->getLocale())->first() ?? $item->trans->first();
+                if ($trans && $trans->slug) {
+                    $res[] = $prefix . $trans->slug;
+                }
             }
+        };
+
+        if ($name == UrlTypesEnum::PAGES) {
+            $buildUrls(Pages::query()->with('trans')->active()->get(['id']), '/pages/');
         }
         if ($name == UrlTypesEnum::CATEGORIES) {
-            $items = CategoryProjects::query()->with('trans')->active(1)->get(['id']);
-            foreach ($items as $item) {
-                $res[] =  '/projectCategories/' . $item->trans->where("locale", app()->getLocale())->first()->slug;
-            }
+            $buildUrls(CategoryProjects::query()->with('trans')->active(1)->get(['id']), '/projectCategories/');
         }
         if ($name == UrlTypesEnum::PROJECTS) {
-            $items = CharityProject::query()->with('trans')->status(1)->get(['id']);
-            foreach ($items as $item) {
-                $res[] =  '/projects/' . $item->trans->where("locale", app()->getLocale())->first()->slug;
-            }
+            $buildUrls(CharityProject::query()->with('trans')->status(1)->get(['id']), '/projects/');
         }
         if ($name == UrlTypesEnum::BLOGS) {
-            $items = Articles::with('trans')->active()->get(['id']);
-            foreach ($items as $item) {
-                $res[] =  '/blogs/' . $item->trans->where("locale", app()->getLocale())->first()->slug;
-            }
+            $buildUrls(Articles::with('trans')->active()->get(['id']), '/blogs/');
         }
         if ($name == UrlTypesEnum::CategoryBLOGS) {
-            $items = Categories::with('trans')->active()->get(['id']);
-            foreach ($items as $item) {
-                $res[] =  '/blog-categories/' . $item->trans->where("locale", app()->getLocale())->first()->slug;
-            }
+            $buildUrls(Categories::with('trans')->active()->get(['id']), '/blog-categories/');
         }
         // elseif($name == UrlTypesEnum::CATEGORIES){
         //     $items = Categories::query()->with('trans')->active()->get(['id']);
