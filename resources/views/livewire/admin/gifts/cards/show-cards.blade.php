@@ -11,7 +11,7 @@
         </a> 
     </td>
 
-    <td>{{  @$item->category?->trans->where('locale',$current_lang)->first()->title }}</td>
+    <td>{{  @$item->category?->trans->where('locale',$current_lang)->first()?->title }}</td>
 
     <td>{{ $item->price }}</td>
     <td>{{ $item->sort }}</td>

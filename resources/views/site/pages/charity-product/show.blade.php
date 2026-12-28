@@ -1,8 +1,8 @@
 @extends('site.app')
 
-@section('title', @$product->trans?->where('locale', $current_lang)->first()->title)
-@section('meta_key', @$product->trans?->where('locale', $current_lang)->first()->meta_key)
-@section('meta_description', @$product->trans?->where('locale', $current_lang)->first()->meta_description)
+@section('title', @$product->trans?->where('locale', $current_lang)->first()?->title)
+@section('meta_key', @$product->trans?->where('locale', $current_lang)->first()?->meta_key)
+@section('meta_description', @$product->trans?->where('locale', $current_lang)->first()?->meta_description)
 
 @section('content')
 
@@ -20,7 +20,7 @@
                                     {{ json_decode(@$settings->getProductsData($current_lang))->title }}
                                </a>
                             </li>
-                            <li class="breadcrumb-item active" aria-current="page"> {{ $product->trans?->where('locale', $current_lang)->first()->title }} </li>
+                            <li class="breadcrumb-item active" aria-current="page"> {{ $product->trans?->where('locale', $current_lang)->first()?->title }} </li>
                         </ol>
                     </nav>
                 </div>

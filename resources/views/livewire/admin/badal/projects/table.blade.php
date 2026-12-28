@@ -4,10 +4,10 @@
     </td>
     <td>{{ $index }}</td>
     <td>
-        {{ @$item->trans->where('locale', $current_lang)->first()->title  }}
+        {{ @$item->trans->where('locale', $current_lang)->first()?->title  }}
     </td>
     <td>{{ $item->number }}</td>
-    <td>{{$item->category ? $item->category->trans->where('locale', $current_lang)->first()->title :""  }}</td>
+    <td>{{$item->category ? $item->category?->trans->where('locale', $current_lang)->first()?->title :""  }}</td>
     <td>{{ @$item->badalField->badal_type }}</td>
 
     <td>{{ @json_decode($item->donation_type, true)['data'] }}</td>

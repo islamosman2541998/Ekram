@@ -72,7 +72,7 @@
                 <tr>
                     <th>@lang('admin.image')</th>
                     @foreach ($unique_attributeSet as $item)
-                    <th>{{ @$item->trans->where('locale', $current_lang)->first()->title }}</th>
+                    <th>{{ @$item->trans->where('locale', $current_lang)->first()?->title }}</th>
                     @endforeach
                     <th>@lang('articles.sort')</th>
                     <th>@lang('products.quantity')</th>
@@ -136,7 +136,7 @@
                     @php
                     $varianceAttributeValues = @$item->attributeValue->pluck('id')->toArray();
                     $value = @$attributeSet->attribute->whereIn('id', $varianceAttributeValues )->first();
-                    $title = $value != null ? @$value->trans->where('locale', $current_lang)->first()->title : "";
+                    $title = $value != null ? @$value->trans->where('locale', $current_lang)->first()?->title : "";
                     @endphp
                     <td>
                         {{ $title }}

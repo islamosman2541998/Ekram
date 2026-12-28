@@ -6,7 +6,7 @@
     </td>
     <td>{{ $index }}</td>
     <td>
-        {!! @$item->trans()->where('locale', $current_lang)->first()->title !!} <br>
+        {!! @$item->trans()->where('locale', $current_lang)->first()?->title !!} <br>
     </td>
     <td>
         {{ substr(removeHTML(@$item->translate()->description), 0, 30) }}

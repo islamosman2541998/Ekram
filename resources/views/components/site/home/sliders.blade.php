@@ -27,7 +27,7 @@ $settings = App\Charity\Settings\SettingSingleton::getInstance();
                                 </div>
 
                                 <p class="description second-font">
-                                    {{ @$slide->trans?->where('locale', $current_lang)->first()->description }}
+                                    {{ @$slide->trans?->where('locale', $current_lang)->first()?->description }}
                                 </p>
 
                                 {{-- <a href="{{ route('site.about-us.index') }}" class="btn btn-outline-light btn-lg second-font cta-button">

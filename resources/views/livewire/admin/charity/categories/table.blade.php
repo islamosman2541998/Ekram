@@ -7,10 +7,10 @@
     <td><a href="{{ getImage($item->background_image) }}"><img src="{{ getImageThumb($item->background_image) }}" alt="" width="75"></a></td>
     <td>
         {{  str_repeat('ـــ ', $item->level - 1) }}
-        {{ @$item->trans->where('locale', $current_lang)->first()->title }}
+        {{ @$item->trans->where('locale', $current_lang)->first()?->title }}
     </td>
     <td>
-        {{ substr(removeHTML(@$item->trans->where('locale', $current_lang)->first()->description), 0, 30) }}
+        {{ substr(removeHTML(@$item->trans->where('locale', $current_lang)->first()?->description), 0, 30) }}
     </td>
     <td>{{ $item->sort }}</td>
 

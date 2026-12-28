@@ -32,14 +32,14 @@
                                     <div class="program-card-body" style="background-color: {{ $cardColors[$key % count($cardColors)] }};">
                                         <div class="program_title">
                                             @php
-                                                $title = $category->trans->first()->title ?? '';
+                                                $title = $category->trans->first()?->title ?? '';
                                             @endphp
                                             <h1 class="program-card-title fw-bold mb-3 main-font">{{ $title }}</h1>
                                             <img src="./img/3 (4).png" class="programImg">
                                         </div>
                                         <div class="programP">
                                             @php
-                                                $description = $category->trans->first()->description ?? '';
+                                                $description = $category->trans->first()?->description ?? '';
                                             @endphp
                                             <p class="mb-0 desc_P second-font">
                                                 {!! $description !!}

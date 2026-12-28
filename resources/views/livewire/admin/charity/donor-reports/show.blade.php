@@ -53,7 +53,7 @@
                                             <tr>
                                                 <td>{{ $details->id }}</td>
                                                 <td>
-                                                    <a href="{{ route('site.charity-project.show', @$details->item?->trans->where('locale', $current_lang)->first()->slug) }}"
+                                                    <a href="{{ route('site.charity-project.show', @$details->item?->trans->where('locale', $current_lang)->first()?->slug) }}"
                                                         target="_blank">
                                                         <img src="{{ getImage(@$details->item->background_image) }}"
                                                             width="30px" alt="" class="rounded">
@@ -159,7 +159,7 @@
                                                 <td>
                                                     <a href="{{ route('admin.eccommerce.vendors.show', $details->item->vendor?->id ?? 0) }}"
                                                         target="_blank">
-                                                        {{ @$details->vendor ? @$details->vendor->trans?->where('locale', $current_lang)->first()->title : @$details->item->vendor?->trans?->where('locale', $current_lang)->first()->title }}
+                                                        {{ @$details->vendor ? @$details->vendor->trans?->where('locale', $current_lang)->first()?->title : @$details->item->vendor?->trans?->where('locale', $current_lang)->first()?->title }}
                                                     </a>
                                                 </td>
                                                 <td>{{ $details->quantity }}</td>

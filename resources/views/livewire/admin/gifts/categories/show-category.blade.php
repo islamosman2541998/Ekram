@@ -6,7 +6,7 @@
     <td>{{ $index  }}</td>
     <td>
         {{  str_repeat('ـــ ', $item->level - 1) }}
-        {{  $item->trans->where('locale',$current_lang)->first()->title }} <br>
+        {{  $item->trans->where('locale',$current_lang)->first()?->title }} <br>
 
     </td>
     <td>{{ $item->sort }}</td>

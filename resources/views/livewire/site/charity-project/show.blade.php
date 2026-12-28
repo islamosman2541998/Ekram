@@ -36,7 +36,7 @@
 
 <div>
     @php
-        $pjTitle = $project->trans?->where('locale', $current_lang)->first()->title;
+        $pjTitle = $project->trans?->where('locale', $current_lang)->first()?->title;
         $pjCategory = $project->categories?->first()?->transNow?->title;
         $pjClosed = @$progressBar['avarge'] == '100' || @$project->finished == 1;
         $pjImages = json_decode((string) ($project['images'] ?? ''), true);
@@ -106,7 +106,7 @@
                     </div>
 
                     <div class="project-details">
-                        {!! $project->trans?->where('locale', $current_lang)->first()->description !!}
+                        {!! $project->trans?->where('locale', $current_lang)->first()?->description !!}
                     </div>
                 </div>
             </section>

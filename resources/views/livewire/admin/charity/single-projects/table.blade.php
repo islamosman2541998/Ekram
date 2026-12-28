@@ -4,10 +4,10 @@
     </td>
     <td>{{ $index }}</td>
     <td>
-        {{ @$item->trans->where('locale', $current_lang)->first()->title }}
+        {{ @$item->trans->where('locale', $current_lang)->first()?->title }}
     </td>
     <td>{{ $item->number }}</td>
-    <td> {{ $item->category?->trans->where('locale', $current_lang)->first()->title }}</td>
+    <td> {{ $item->category?->trans->where('locale', $current_lang)->first()?->title }}</td>
     <td>{{ $item->target_price }}</td>
     <td width="120px">
         <div class="d-flex">

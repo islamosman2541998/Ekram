@@ -57,7 +57,7 @@
                                 @forelse($categories as $category)
                                 {{-- <option value="{{ $category->id }}" {{ in_array($category->id, $category_search ??[])  ? "selected":""}}> --}}
                                 <option value="{{ $category->id }}">
-                                    {{ $category->trans->where('locale', $current_lang)->first()->title }}
+                                    {{ $category->trans->where('locale', $current_lang)->first()?->title }}
                                 </option>
                                 @empty
                                 @endforelse

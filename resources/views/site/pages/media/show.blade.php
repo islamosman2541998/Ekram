@@ -1,8 +1,8 @@
 @extends('site.app')
 
-@section('title', @$item->trans->where('locale', $current_lang)->first()->meta_title)
-@section('meta_key', @$item->trans->where('locale', $current_lang)->first()->meta_key)
-@section('meta_description', @$item->trans->where('locale', $current_lang)->first()->meta_description)
+@section('title', @$item->trans->where('locale', $current_lang)->first()?->meta_title)
+@section('meta_key', @$item->trans->where('locale', $current_lang)->first()?->meta_key)
+@section('meta_description', @$item->trans->where('locale', $current_lang)->first()?->meta_description)
 
 
 @section('content')
@@ -37,14 +37,14 @@
     <div class="container mt-5">
 
         <h2 class="text-center">
-            {{ $item->trans->first()->title }}
+            {{ $item->trans->first()?->title }}
         </h2>
         <div class="row mt-5">
             <div class="col-md-6">
-                <p>{!! $item->trans->first()->description !!}</p>
+                <p>{!! $item->trans->first()?->description !!}</p>
             </div>
             <div class="col-md-6 my-5">
-                <img src="{{ getImage($item->image) }}" alt=" {{ $item->trans->first()->title }}">
+                <img src="{{ getImage($item->image) }}" alt=" {{ $item->trans->first()?->title }}">
             </div>
         </div>
 

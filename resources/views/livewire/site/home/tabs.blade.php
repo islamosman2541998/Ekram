@@ -12,10 +12,10 @@
                         <a href="javascript:void(0)" class="swiper-slide-category-item shadow pe-auto bg-category" style="background-color: {{ $category->background_color?? $colors[$key % count($colors??[])] }}!important">
                             <div class="swiper-slide-category-item-icon text-center">
                                 {{-- <i class="icofont-heart-alt"></i> --}}
-                                <img src="{{asset( getImage($category->image)) }}" alt="{{ $category->trans->first()->title }}" height="100">
+                                <img src="{{asset( getImage($category->image)) }}" alt="{{ $category->trans->first()?->title }}" height="100">
                             </div>
                             <div class="swiper-slide-category-item-text text-center mt-2">
-                               {{ $category->trans->first()->title }} 
+                               {{ $category->trans->first()?->title }} 
                             </div>
                         </a>
                     </div>

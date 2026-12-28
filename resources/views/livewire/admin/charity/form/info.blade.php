@@ -57,7 +57,7 @@
                                 </option>
                                 @foreach ($categories as $item)
                                 <option value="{{ $item->id }}" {{ $category_id ?? old('category_id') == $item->id ? 'selected' : '' }}>
-                                    {{ $item->trans->where('locale', $current_lang)->first()->title }}
+                                    {{ $item->trans->where('locale', $current_lang)->first()?->title }}
                                 </option>
                                 @endforeach
                             </select>
@@ -75,7 +75,7 @@
                                 @foreach ($projectTags as $item)
                                 <option value="{{ $item->id }}" {{ in_array($item->id, @$tags ?? old('tags')) ?
                                             'selected' : '' }}>
-                                    {{ $item->trans->where('locale', $current_lang)->first()->title }}
+                                    {{ $item->trans->where('locale', $current_lang)->first()?->title }}
                                 </option>
                                 @endforeach
                             </select>
@@ -201,7 +201,7 @@
                                 @foreach ($payments as $key => $item)
                                 <div class="col-md-6">
                                     <input class="form-check-input" type="checkbox" value="{{ $item->id }}" id="flexCheckDefault{{ $key }}" name="payment_method[]" {{ (in_array($item->id, old('payment_method')??[]))?'checked    ': '' }}>
-                                    <label class="form-check-label" for="flexCheckDefault{{ $key }} ">{{ $item->trans->where('locale', $current_lang)->first()->title }}</label>
+                                    <label class="form-check-label" for="flexCheckDefault{{ $key }} ">{{ $item->trans->where('locale', $current_lang)->first()?->title }}</label>
                                 </div>
                                 @endforeach
                             </div>

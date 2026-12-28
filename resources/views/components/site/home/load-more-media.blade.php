@@ -2,14 +2,14 @@
 @forelse ($items as $item)
         <div class="col-6 col-lg-3">
             <div class="card">
-                <img src="{{asset( getImage($item->image)) }}" class="card-img-top" alt="{{ $item->trans->first()->title }}" />
+                <img src="{{asset( getImage($item->image)) }}" class="card-img-top" alt="{{ $item->trans->first()?->title }}" />
                 <div class="card-body">
-                    <h5 class="card-title"> {{ $item->trans->first()->title }} </h5>
+                    <h5 class="card-title"> {{ $item->trans->first()?->title }} </h5>
                 </div>
             </div>
             <div class="infobox p-3">
-                <p class="mb-3"> {!! substr($item->trans->first()->description, 0, 200) !!} </p>
-                <a href="{{ route('site.media.show', $item->trans->first()->slug) }}" class="button-secandry btn-small d-inline-block">
+                <p class="mb-3"> {!! substr($item->trans->first()?->description, 0, 200) !!} </p>
+                <a href="{{ route('site.media.show', $item->trans->first()?->slug) }}" class="button-secandry btn-small d-inline-block">
                     عرض
                 </a>
             </div>

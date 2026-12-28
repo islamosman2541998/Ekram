@@ -7,7 +7,7 @@
                     <div class="header d-flex">
                         <h5 class="project-title">
                             <a title="#">
-                                {{$product->trans?->where('locale', $current_lang)->first()->title}}
+                                {{$product->trans?->where('locale', $current_lang)->first()?->title}}
                             </a>
                         </h5>
                         <ul class="project-social p-0 nav flex-column" data-bs-toggle="collapse" href="#socialShare1" role="button" aria-expanded="false" aria-controls="socialShare1">
@@ -15,13 +15,13 @@
                                 <i class="icofont-share"></i>
                             </a>
                             <span class="collapse toggelShare" id="socialShare1">
-                                <a href="https://www.facebook.com/sharer/sharer.php?u={{ route('site.charity-product.show', $product->trans?->where('locale', $current_lang)->first()->slug) }}" target="blank" class="nav-link">
+                                <a href="https://www.facebook.com/sharer/sharer.php?u={{ route('site.charity-product.show', $product->trans?->where('locale', $current_lang)->first()?->slug) }}" target="blank" class="nav-link">
                                     <i class="icofont-facebook"></i>
                                 </a>
                                 <a href="https://wa.me/?text=" target="blank" class="nav-link">
                                     <i class="icofont-brand-whatsapp"></i>
                                 </a>
-                                <a href="mailto:?&subject=&cc=&bcc=&body={{ route('site.charity-product.show',  $product->trans?->where('locale', $current_lang)->first()->slug) }}" target="blank" class="nav-link">
+                                <a href="mailto:?&subject=&cc=&bcc=&body={{ route('site.charity-product.show',  $product->trans?->where('locale', $current_lang)->first()?->slug) }}" target="blank" class="nav-link">
                                     <i class="icofont-envelope"></i>
                                 </a>
                                 <a target="blank" class="nav-link">
@@ -65,7 +65,7 @@
                         </div>
                         @else
                         <div class="item text-center">
-                            <img class="" src="{{ getImage($product['cover_image'])}}" alt="{{$product->trans?->where('locale', $current_lang)->first()->description}}">
+                            <img class="" src="{{ getImage($product['cover_image'])}}" alt="{{$product->trans?->where('locale', $current_lang)->first()?->description}}">
                         </div>
                         @endif
 
@@ -73,7 +73,7 @@
 
                     <div class="project-description m-4">
                         <h5 class="card-title main-donation">
-                            {!!$product->trans?->where('locale', $current_lang)->first()->description!!}
+                            {!!$product->trans?->where('locale', $current_lang)->first()?->description!!}
                         </h5>
                     </div>
 
@@ -232,7 +232,7 @@
                                             <option value="">@lang('Choose project')</option>
                                             @forelse ($projects as $key => $project)
                                             <option value="{{$project->id }}">
-                                                {{ $project->trans?->where('locale', $current_lang)->first()->title }}
+                                                {{ $project->trans?->where('locale', $current_lang)->first()?->title }}
                                             </option>
                                             @empty
 

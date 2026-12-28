@@ -11,7 +11,7 @@
                         <select class="form-select" wire:model="search_category_id" >
                             <option value="" selected> {{ trans('categories.select_parent') }}</option>
                             @forelse ($categories as $category)
-                            <option value="{{ $category->id }}" {{ $search_category_id == $category->id ? 'selected' : '' }}> {{ str_repeat('ـــ ', $category->level - 1) }} {{ @$category->trans->where('locale',$current_lang)->first()->title }} </option>
+                            <option value="{{ $category->id }}" {{ $search_category_id == $category->id ? 'selected' : '' }}> {{ str_repeat('ـــ ', $category->level - 1) }} {{ @$category->trans->where('locale',$current_lang)->first()?->title }} </option>
                             @empty
                             @endforelse
                         </select>
@@ -21,7 +21,7 @@
                         <select class="form-select"  wire:model="search_occasioin_id">
                             <option selected value=""> @lang('gifts.occasions') </option>
                             @forelse ($occasioins as $occasioin)
-                            <option value="{{ $occasioin->id }}" {{ $search_occasioin_id ==  $occasioin->id ? 'selected' : '' }}> {{ @$occasioin->trans->where('locale',$current_lang)->first()->title }} </option>
+                            <option value="{{ $occasioin->id }}" {{ $search_occasioin_id ==  $occasioin->id ? 'selected' : '' }}> {{ @$occasioin->trans->where('locale',$current_lang)->first()?->title }} </option>
                             @empty
                             @endforelse
                         </select>

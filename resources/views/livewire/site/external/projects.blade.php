@@ -7,7 +7,7 @@
 
             <div class="donation-card content">
                 <div class="hadith-text">
-                    {{-- {!! $project->trans?->where('locale', $current_lang)->first()->description !!} --}}
+                    {{-- {!! $project->trans?->where('locale', $current_lang)->first()?->description !!} --}}
                 </div>
 
 
@@ -139,10 +139,10 @@
         <div class="project-card-container">
             <div class="project-card">
                 <div class="project-header-container">
-                    <h2 class="project-title">{{ $project->trans?->where('locale', $current_lang)->first()->title }}
+                    <h2 class="project-title">{{ $project->trans?->where('locale', $current_lang)->first()?->title }}
                     </h2>
                     <button class="share-btn"
-                        onclick="shareProject('{{ $project->trans?->where('locale', $current_lang)->first()->title }}')">
+                        onclick="shareProject('{{ $project->trans?->where('locale', $current_lang)->first()?->title }}')">
                         <i class="fa-solid fs-4 fa-share-nodes"></i>
                     </button>
                 </div>
@@ -191,7 +191,7 @@
                     </div>
                 @endif
                 <div class="project-details">
-                    {!! $project->trans?->where('locale', $current_lang)->first()->description !!}
+                    {!! $project->trans?->where('locale', $current_lang)->first()?->description !!}
 
                 </div>
 

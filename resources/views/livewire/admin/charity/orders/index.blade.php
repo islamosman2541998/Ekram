@@ -154,7 +154,7 @@
                                             <option value="">@lang('admin.status')</option>
                                             @forelse ($orderStatus as $status)
                                                 <option value="{{ $status->id }}">
-                                                    {{ $status->trans->where('locale', app()->getLocale())->first()->title }}
+                                                    {{ $status->trans->where('locale', app()->getLocale())->first()?->title }}
                                                 </option>
                                             @empty
                                             @endforelse

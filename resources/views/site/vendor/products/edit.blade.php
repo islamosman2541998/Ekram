@@ -40,7 +40,7 @@
                                                             <div class="row mb-3">
                                                                 <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.title_in') . trans('lang.' . Locale::getDisplayName($locale)) }}</label>
                                                                 <div class="col-sm-10">
-                                                                    <input class="form-control" type="text" name="{{ $locale }}[title]" value="{{ $product->trans->where('locale',$locale)->first()->title }}" id="title{{ $key }}" required />
+                                                                    <input class="form-control" type="text" name="{{ $locale }}[title]" value="{{ $product->trans->where('locale',$locale)->first()?->title }}" id="title{{ $key }}" required />
                                                                 </div>
                                                                 @if ($errors->has($locale . '.title'))
                                                                 <span class="missiong-spam">{{ $errors->first($locale . '.title') }}</span>
@@ -51,7 +51,7 @@
                                                                 <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.slug_in') . trans('lang.' . Locale::getDisplayName($locale)) }}
                                                                 </label>
                                                                 <div class="col-sm-10">
-                                                                    <input type="text" id="slug{{ $key }}" name="{{ $locale }}[slug]" value="{{  $product->trans->where('locale',$locale)->first()->slug }}" class="form-control slug">
+                                                                    <input type="text" id="slug{{ $key }}" name="{{ $locale }}[slug]" value="{{  $product->trans->where('locale',$locale)->first()?->slug }}" class="form-control slug">
                                                                     @if ($errors->has($locale . '.slug'))
                                                                     <span class="missiong-spam">{{ $errors->first($locale . '.slug') }}</span>
                                                                     @endif
@@ -67,7 +67,7 @@
                                                                     {{ trans('lang.' . Locale::getDisplayName($locale)) }}
                                                                 </label>
                                                                 <div class="col-sm-10 mb-2">  
-                                                                    <textarea id="description{{ $key }}" name="{{ $locale }}[description]" class="form-control" rows="5" > {{ $product->trans->where('locale',$locale)->first()->description }} </textarea>
+                                                                    <textarea id="description{{ $key }}" name="{{ $locale }}[description]" class="form-control" rows="5" > {{ $product->trans->where('locale',$locale)->first()?->description }} </textarea>
                                                                     @if ($errors->has($locale . '.description'))
                                                                     <span class="missiong-spam">{{ $errors->first($locale . '.description') }}</span>
                                                                     @endif
@@ -103,7 +103,7 @@
                                                                             <select class="form-select form-select-sm" name="category_id" aria-label=".form-select-sm example" required>
                                                                                 <option value="">@lang('charityProject.choose_category')</option>
                                                                                 @foreach ($category as $item)
-                                                                                <option value="{{ $item->id }}" {{  $item->id == $product->category_id ? 'selected' : ''  }}> {{ $item->trans->where('locale', $current_lang)->first()->title }} </option>
+                                                                                <option value="{{ $item->id }}" {{  $item->id == $product->category_id ? 'selected' : ''  }}> {{ $item->trans->where('locale', $current_lang)->first()?->title }} </option>
                                                                                 @endforeach
                                                                             </select>
                                                                         </div>

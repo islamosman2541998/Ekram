@@ -97,7 +97,7 @@
                                                                             <select class="form-select form-select-sm" name="category_id" aria-label=".form-select-sm example" required>
                                                                                 <option value="">@lang('charityProject.choose_category')</option>
                                                                                 @foreach ($category as $item)
-                                                                                <option value="{{ $item->id }}" {{  $item->id == old('category_id')? 'selected' : ''  }}> {{ $item->trans->where('locale', $current_lang)->first()->title }} </option>
+                                                                                <option value="{{ $item->id }}" {{  $item->id == old('category_id')? 'selected' : ''  }}> {{ $item->trans->where('locale', $current_lang)->first()?->title }} </option>
                                                                                 @endforeach
                                                                             </select>
                                                                         </div>

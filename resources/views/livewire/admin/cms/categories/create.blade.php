@@ -235,7 +235,7 @@
                                                                 @foreach (App\Models\Categories::query()->get() as $category)
                                                                     <option value="{{ $category->id }}"
                                                                         {{ $parent_id != '' && $parent_id == $category->id ? 'selected' : '' }}>
-                                                                        {{  str_repeat('ـــ ', $category->level - 1) }}  {{ @$category->trans->where('locale',$current_lang)->first()->title }} </option>
+                                                                        {{  str_repeat('ـــ ', $category->level - 1) }}  {{ @$category->trans->where('locale',$current_lang)->first()?->title }} </option>
                                                                 @endforeach
                                                             </select>
                                                         </div>

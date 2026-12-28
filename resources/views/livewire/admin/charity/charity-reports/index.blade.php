@@ -25,7 +25,7 @@
                         <option value="">@lang('charityProject.choose_category')</option>
                         @forelse($categories?? [] as $category)
                         <option value="{{ $category->id }}">
-                            {{ $category->trans->where('locale', $current_lang)->first()->title }}
+                            {{ $category->trans->where('locale', $current_lang)->first()?->title }}
                         </option>
                         @empty
                         @endforelse

@@ -415,8 +415,8 @@
 
                <div class="donation-options">
                    @forelse($categories as $key => $category)
-                   <div class="donation-option @if($selectedCategory == $category->id) active @endif" wire:click="SelectCategory({{ $category->id }})" data-option="{{ $category->trans->where('locale', $current_lang)->first()->title }}">
-                       {{ $category->trans->where('locale', $current_lang)->first()->title }}
+                   <div class="donation-option @if($selectedCategory == $category->id) active @endif" wire:click="SelectCategory({{ $category->id }})" data-option="{{ $category->trans->where('locale', $current_lang)->first()?->title }}">
+                       {{ $category->trans->where('locale', $current_lang)->first()?->title }}
                    </div>
                    @empty
 
@@ -432,7 +432,7 @@
                                <option value="" selected>@lang('Choose a project')</option>
                                @forelse($projects as $key => $project)
                                <option value="{{ $project->id }}">
-                                   {{ $project->trans->where('locale', $current_lang)->first()->title }}
+                                   {{ $project->trans->where('locale', $current_lang)->first()?->title }}
                                </option>
                                @empty
                                @endforelse

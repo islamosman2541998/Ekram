@@ -74,7 +74,7 @@
                             @foreach ($Orderdetails['App\Models\CharityProject'] as $details)
                                 @php
                                     $giftCard = $details->gift_details != null ? json_decode($details->gift_details) : null;
-                                    $slug = @$details->item?->trans->where('locale', $current_lang)->first()->slug;
+                                    $slug = @$details->item?->trans->where('locale', $current_lang)->first()?->slug;
                                 @endphp
                                 <div class="ek-od__item">
                                     <div class="ek-od__item-main">

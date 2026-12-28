@@ -444,7 +444,7 @@ Route::group([
 
 
 
-                Route::resource('volunteers-ideas', VolunteerIdeasController::class);
+                Route::resource('volunteers-ideas', VolunteerIdeasController::class)->only(['index', 'show', 'destroy']);
                 Route::get('volunteers-ideas/update-status/{id}', [VolunteerIdeasController::class, 'update_status'])->name('volunteers-ideas.update-status');
                 Route::post('volunteers-ideas/actions', [VolunteerIdeasController::class, 'actions'])->name('volunteers-ideas.actions');
                 Route::delete('volunteers-ideas/comment-delete/{id}', [VolunteerIdeasController::class, 'deleteComment'])->name('volunteers-ideas-comment.destroy');

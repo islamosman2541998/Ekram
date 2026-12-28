@@ -37,7 +37,7 @@
                                                         <div class="row mb-3">
                                                             <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.title_in') . trans('lang.' . Locale::getDisplayName($locale)) }}</label>
                                                             <div class="col-sm-10">
-                                                                <input class="form-control" type="text" name="{{ $locale }}[title]" disabled value="{{ $product->trans->where('locale',$locale)->first()->title }}" id="title{{ $key }}" required />
+                                                                <input class="form-control" type="text" name="{{ $locale }}[title]" disabled value="{{ $product->trans->where('locale',$locale)->first()?->title }}" id="title{{ $key }}" required />
                                                             </div>
                                                         </div>
                                                         {{-- Start Slug --}}
@@ -45,7 +45,7 @@
                                                             <label for="example-text-input" class="col-sm-2 col-form-label">{{ trans('admin.slug_in') . trans('lang.' . Locale::getDisplayName($locale)) }}
                                                             </label>
                                                             <div class="col-sm-10">
-                                                                <input type="text" id="slug{{ $key }}" name="{{ $locale }}[slug]" disabled value="{{  $product->trans->where('locale',$locale)->first()->slug }}" class="form-control slug">
+                                                                <input type="text" id="slug{{ $key }}" name="{{ $locale }}[slug]" disabled value="{{  $product->trans->where('locale',$locale)->first()?->slug }}" class="form-control slug">
                                                             </div>
                                                         </div>
                                                         @include('admin.layouts.scriptSlug')
@@ -58,7 +58,7 @@
                                                                 {{ trans('lang.' . Locale::getDisplayName($locale)) }}
                                                             </label>
                                                             <div class="col-sm-10 mb-2">
-                                                                <textarea id="description{{ $key }}" disabled name="{{ $locale }}[description]"> {{ $product->trans->where('locale',$locale)->first()->description  }} </textarea>
+                                                                <textarea id="description{{ $key }}" disabled name="{{ $locale }}[description]"> {{ $product->trans->where('locale',$locale)->first()?->description  }} </textarea>
                                                             </div>
 
                                                             <script type="text/javascript">

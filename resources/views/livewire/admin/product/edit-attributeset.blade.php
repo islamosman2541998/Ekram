@@ -4,7 +4,7 @@
         @foreach($attributeSet as $item)
         <div class="form-check">
             <input class="form-check-input" type="checkbox" name="options[]" wire:model.prevent="attributes.{{ $item->id }}"  id="option{{ $item->id }}">
-            <label class="form-check-label" for="option{{ $item->id }}">  {{ $item->trans->where('locale',$current_lang)->first()->title }}  </label>
+            <label class="form-check-label" for="option{{ $item->id }}">  {{ $item->trans->where('locale',$current_lang)->first()?->title }}  </label>
             @if ($errors->has('attributes'))
             <div class="alert alert-danger">
                 {{ $errors->first('attributes') }}

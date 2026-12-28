@@ -12,7 +12,7 @@
                 @if ($categories && $categories->count() <= 3) 
                     @forelse ($categories as $category) <li class="nav-item" wire:click="selectCategory({{ $category->id }})">
                     <a class="nav-link {{ $selectedCategory == $category->id ? 'active' : null }} " aria-current="page" role="button">
-                        {{ $category->trans->where('locale', $current_lang)->first()->title }}
+                        {{ $category->trans->where('locale', $current_lang)->first()?->title }}
                     </a>
                     </li>
                     @empty
@@ -20,13 +20,13 @@
                 @else
                     <!-- 0, 1, 2 indeces -->
                     <li class="nav-item" wire:click="selectCategory({{ $categories[0]->id }})">
-                        <a class="nav-link {{ $selectedCategory == $categories[0]->id ? 'active' : null }}" aria-current="page" role="button">{{ $categories[0]->trans->where('locale', $current_lang)->first()->title }}</a>
+                        <a class="nav-link {{ $selectedCategory == $categories[0]->id ? 'active' : null }}" aria-current="page" role="button">{{ $categories[0]->trans->where('locale', $current_lang)->first()?->title }}</a>
                     </li>
                     <li class="nav-item" wire:click="selectCategory({{ $categories[1]->id }})">
-                        <a class="nav-link {{ $selectedCategory == $categories[1]->id ? 'active' : null }}" aria-current="page" role="button">{{ $categories[1]->trans->where('locale', $current_lang)->first()->title }}</a>
+                        <a class="nav-link {{ $selectedCategory == $categories[1]->id ? 'active' : null }}" aria-current="page" role="button">{{ $categories[1]->trans->where('locale', $current_lang)->first()?->title }}</a>
                     </li>
                     <li class="nav-item" wire:click="selectCategory({{ $categories[2]->id }})">
-                        <a class="nav-link {{ $selectedCategory == $categories[2]->id ? 'active' : null }}" aria-current="page" role="button">{{ $categories[2]->trans->where('locale', $current_lang)->first()->title }}</a>
+                        <a class="nav-link {{ $selectedCategory == $categories[2]->id ? 'active' : null }}" aria-current="page" role="button">{{ $categories[2]->trans->where('locale', $current_lang)->first()?->title }}</a>
                     </li>
                     <!-- show the reminder indeces in a dropdown -->
                     <li class="nav-item dropdown">
@@ -38,7 +38,7 @@
                             @forelse ($categories as $key => $category)
                                 @if ($key < 3) @continue @endif <!-- skip index 0, 1, 2 -->
                                 <li wire:click="selectCategory({{ $category->id }})">
-                                    <a class="dropdown-item {{ $selectedCategory == $category->id ? 'active' : null }} " {{ $selectedCategory == $category->id ? 'style=color:white!important;' : null }} role="button"> {{ $category->trans->where('locale', $current_lang)->first()->title }}</a>
+                                    <a class="dropdown-item {{ $selectedCategory == $category->id ? 'active' : null }} " {{ $selectedCategory == $category->id ? 'style=color:white!important;' : null }} role="button"> {{ $category->trans->where('locale', $current_lang)->first()?->title }}</a>
                                 </li>
                             @empty
                             @endforelse

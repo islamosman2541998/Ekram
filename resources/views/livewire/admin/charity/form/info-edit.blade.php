@@ -57,7 +57,7 @@
                             <option value="">@lang('charityProject.choose_category')</option>
                             @foreach ($categories as $item)
                             <option value="{{ $item->id }}" {{ $charityProject->category_id == $item->id ? 'selected' : ''  }}>
-                                {{ $item->trans->where('locale', $current_lang)->first()->title }}
+                                {{ $item->trans->where('locale', $current_lang)->first()?->title }}
                             </option>
                             @endforeach
                         </select>
@@ -74,7 +74,7 @@
                             @foreach ($projectTags as $item)
                             <option value="{{ $item->id }}" {{ in_array($item->id,
                                 $charityProject->tags->pluck('tag_id')->toArray()) ? 'selected' : '' }}>
-                                {{ $item->trans->where('locale', $current_lang)->first()->title }}
+                                {{ $item->trans->where('locale', $current_lang)->first()?->title }}
                             </option>
                             @endforeach
                         </select>
@@ -295,7 +295,7 @@
                                 @foreach ($payments as $key => $item)
                                 <div class="col-md-6">
                                     <input class="form-check-input" type="checkbox" value="{{ $item->id }}" id="flexCheckDefault{{ $key }}" name="payment_method[]" {{ in_array($item->id, $charityProject->payment?->pluck('payment_id')->toArray()??[]) ? 'checked' : '' }}>
-                                    <label class="form-check-label" for="flexCheckDefault{{ $key }} ">{{ $item->trans->where('locale', $current_lang)->first()->title }}</label>
+                                    <label class="form-check-label" for="flexCheckDefault{{ $key }} ">{{ $item->trans->where('locale', $current_lang)->first()?->title }}</label>
                                 </div>
                                 @endforeach
                             </div>
@@ -536,7 +536,7 @@
                 <div class="mb-3 row">
                     <label for="example-text-input" class="col-sm-12 col-form-label">{{ trans('charityProject.unit_price_in') . trans('lang.' . Locale::getDisplayName($locale)) }}</label>
                     <div class="col-sm-12">
-                        <input class="form-control  {{ (empty($errors->first('unit_price'))) ?: 'has-error'}}" type="text" name="{{ $locale }}[unit_price]" value="{{ @$charityProject->trans->where('locale', $locale)->first()->unit_price }}" id="unit_price{{ $key }}">
+                        <input class="form-control  {{ (empty($errors->first('unit_price'))) ?: 'has-error'}}" type="text" name="{{ $locale }}[unit_price]" value="{{ @$charityProject->trans->where('locale', $locale)->first()?->unit_price }}" id="unit_price{{ $key }}">
                     </div>
                     @if ($errors->has($locale . '.unit_price'))
                     <span class="missiong-spam">{{ $errors->first($locale . '.unit_price') }}</span>
@@ -565,7 +565,7 @@
                             <div class="col-md-12">
                                 <input class="form-check-input" type="checkbox" value="{{ $item->id }}" id="flexCheckDefault{{ $key }}" name="payment_method[]" {{ in_array($item->id,$charityProject->payment->pluck('payment_id')->toArray()) ? 'checked' : '' }}>
                                 <label class="form-check-label" for="flexCheckDefault{{ $key }} ">{{
-                                        $item->trans->where('locale', $current_lang)->first()->title }}</label>
+                                        $item->trans->where('locale', $current_lang)->first()?->title }}</label>
                             </div>
                             @endforeach
                         </div>

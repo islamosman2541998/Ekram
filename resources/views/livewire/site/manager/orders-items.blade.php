@@ -175,7 +175,7 @@
                                 <tr>
                                     <td>{{ $details->id }}</td>
                                     <td>
-                                        <a href="{{ route('site.charity-project.show', @$details->item?->trans->where('locale', $current_lang)->first()->slug) }}" target="_blank">
+                                        <a href="{{ route('site.charity-project.show', @$details->item?->trans->where('locale', $current_lang)->first()?->slug) }}" target="_blank">
                                             <img src="{{ getImage(@$details->item->background_image) }}" width="30px" alt="" class="rounded"   style="max-width: 20%">
                                         </a>
                                     </td>

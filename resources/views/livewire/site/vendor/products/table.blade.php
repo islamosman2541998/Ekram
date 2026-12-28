@@ -2,7 +2,7 @@
 
     <td>{{ $index }}</td>
     <td>
-        {!! @$item->trans->where('locale',$current_lang)->first()->title !!}
+        {!! @$item->trans->where('locale',$current_lang)->first()?->title !!}
     </td>
     <td>
         {{ @$item->vendor_price }}

@@ -7,8 +7,8 @@
 @section('content')
 
 @php
-    $catTitle = @$category->trans->first()->title;
-    $catDescription = @$category->trans->first()->description;
+    $catTitle = @$category->trans->first()?->title;
+    $catDescription = @$category->trans->first()?->description;
 @endphp
 
 <main class="ek-home ek-catpage">

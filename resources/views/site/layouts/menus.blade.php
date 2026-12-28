@@ -110,7 +110,7 @@ $settings = App\Charity\Settings\SettingSingleton::getInstance();
                 @foreach ($items->where('parent_id', $parent_id ?? 0) as $item)
                     @php
                         $totalChildren = $items->where('parent_id', $item->id)->count();
-                        $itemTitle = $item->trans?->where('locale', $current_lang)->first()->title ?? '';
+                        $itemTitle = $item->trans?->where('locale', $current_lang)->first()?->title ?? '';
                         $itemUrl = $item->type == 'dynamic' ? $item->dynamic_url : $item->url;
                         $isActive =
                             @$item->id == @$menu->id ||

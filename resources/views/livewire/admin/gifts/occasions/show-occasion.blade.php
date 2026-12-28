@@ -5,7 +5,7 @@
     </td>
     <td>{{ $index  }}</td>
     <td>
-        {{  $item->trans->where('locale',$current_lang)->first()->title }} <br>
+        {{  $item->trans->where('locale',$current_lang)->first()?->title }} <br>
 
     </td>
     <td>{{ $item->sort }}</td>
