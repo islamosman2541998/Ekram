@@ -57,6 +57,6 @@ class Item
         $path =  $this->type;
         $model = new $path();
         $itemModel = $model->find($this->itemID);
-        return  $itemModel->trans?->where('locale', app()->getLocale())?->first()->title;
+        return  $itemModel->trans?->where('locale', app()->getLocale())?->first()?->title;
     }
 }

@@ -44,7 +44,7 @@ class MenueController extends Controller
         }
 
         foreach ($menus as $menu) {
-            $menu->name = $menu->trans->where('locale', app()->getLocale())->first()->title;
+            $menu->name = $menu->trans->where('locale', app()->getLocale())->first()?->title;
         }
         return $menus;
     }

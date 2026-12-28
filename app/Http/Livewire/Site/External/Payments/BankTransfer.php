@@ -51,7 +51,7 @@ class BankTransfer extends Component
         $data['quantity'] = 1;
         $data['refer_id'] = $this->refer->id;
         $data['item_id'] =  $this->project->id;
-        $data['item_name'] = $this->project->transNow?->first()->title;
+        $data['item_name'] = $this->project->transNow?->first()?->title;
         $data['item_sub_type'] = $this->donationtype;
          
         return $data;

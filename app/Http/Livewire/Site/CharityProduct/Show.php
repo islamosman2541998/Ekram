@@ -180,8 +180,8 @@ class Show extends Component
 
             if ($this->selectedCard) {
                 $data['cardImage'] = $this->cards->where('id', $this->selectedCard)->first()->image;
-                $data['occasionName'] = $this->cardCategories->where('id', $this->selectedCardCategories)->first()->trans?->where('locale', app()->getLocale())->first()->title;
-                $data['categoryName'] = $this->cardOcassions->where('id', $this->selectedCardOcassions)->first()->trans?->where('locale', app()->getLocale())->first()->title;
+                $data['occasionName'] = $this->cardCategories->where('id', $this->selectedCardCategories)->first()?->trans?->where('locale', app()->getLocale())->first()?->title;
+                $data['categoryName'] = $this->cardOcassions->where('id', $this->selectedCardOcassions)->first()?->trans?->where('locale', app()->getLocale())->first()?->title;
                 $givenDetails = new Cards($data);
                 $cart->addGiftCard(@$this->msg['card_id'], $givenDetails->getData());
             }
@@ -189,7 +189,7 @@ class Show extends Component
             // store project data in cart in same row 
             if($this->donationAmt){
                 $data['item_id'] = $this->selectedProject;
-                $data['item_name'] = @$this->project->trans?->where('locale', app()->getLocale())->first()->title;
+                $data['item_name'] = @$this->project->trans?->where('locale', app()->getLocale())->first()?->title;
                 $data['item_sub_type'] = $this->donationtype;
                 $data['price'] = $this->donationAmt;
                 $data['quantity'] = $this->donationQty;

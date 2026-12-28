@@ -35,7 +35,7 @@ class ApplePay extends Component
         $data['quantity'] = 1;
         $data['refer_id'] = $this->refer->id;
         $data['item_id'] =  $this->project->id;
-        $data['item_name'] = $this->project->transNow?->first()->title;
+        $data['item_name'] = $this->project->transNow?->first()?->title;
         $data['item_sub_type'] = $this->donationtype;
 
         $data['payment_method_id'] = $this->payment_method_id;

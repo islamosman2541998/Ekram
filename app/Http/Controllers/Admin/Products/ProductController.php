@@ -224,7 +224,7 @@ class ProductController extends Controller
         $attribute_value = Attribute::with('trans')->where('attribute_set_id', $id)->get();
         $res = [];
         foreach ($attribute_value as $attr_val) {
-            $res[$attr_val->id] = $attr_val->trans->where('locale', app()->getLocale())->first()->title;
+            $res[$attr_val->id] = $attr_val->trans->where('locale', app()->getLocale())->first()?->title;
         }
         return $res;
     }

@@ -36,7 +36,7 @@ class Index extends Component
             'donationAmt'   => $this->donationAmt,
             'donationtype'  => $this->donationtype,
             'project'       => $this->project,
-            'project_name'  => @$this->project?->trans()->where('locale', app()->getLocale())->first()->title,
+            'project_name'  => @$this->project?->trans()->where('locale', app()->getLocale())->first()?->title,
         ];
         $this->emit('getFastDonationData', $this->dataDonation);
     }
