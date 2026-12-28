@@ -45,9 +45,9 @@
 
 
     <!--  Fonts -->
-    <link rel="preload" href="{{ asset('fonts/din-next-lt-w23-regular.ttf') }}" as="font"
+    <link rel="preload" href="{{ Vite::asset('resources/assets/site/fonts/din-next-lt-w23-regular.ttf') }}" as="font"
         type="font/ttf" crossorigin>
-    <link rel="preload" href="{{ asset('fonts/din-next-lt-w23-medium.ttf') }}" as="font"
+    <link rel="preload" href="{{ Vite::asset('resources/assets/site/fonts/din-next-lt-w23-medium.ttf') }}" as="font"
         type="font/ttf" crossorigin>
     <link rel="preload" href="{{ asset('fonts/4_1.TTF') }}" as="font" type="font/ttf"
         crossorigin>
