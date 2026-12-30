@@ -31,8 +31,6 @@ Route::group([
     // payment apis
     Route::any('payfort-intital', [PaymentController::class, 'authorizateResponse'])->name('payfort-intital');
     Route::any('payfort-purchase', [PaymentController::class, 'purchaseResponse'])->name('payfort-purchase');
-    Route::any('payfort-purchase/product', [PaymentController::class, 'category_product']);
-    Route::any('payfort-purchase/products', [PaymentController::class, 'category_products']);
 
 
 

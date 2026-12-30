@@ -74,8 +74,6 @@ Route::group([
 
     // Projects
     Route::get('categories', [ProjectCategoryController::class, 'index'])->name('projectCategories.index');
-    Route::get('/category/product', [ProjectCategoryController::class, 'category_product'])->name('category.product.category_product');
-    Route::get('/category/products', [ProjectCategoryController::class, 'category_products'])->name('category.product.category_products');
     Route::get('categories/{id}', [ProjectCategoryController::class, 'show'])->name('projectCategories.show');
     Route::get('projects/{id}', [CharityProjectController::class, 'show'])->name('charity-project.show');
 
