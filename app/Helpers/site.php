@@ -59,3 +59,22 @@ if (!function_exists('decrypt')) {
 }
 
 
+/**
+ * Build a wa.me link from a number saved in any common Saudi format (05.., 5.., 00966.., +966..)
+ *
+ * @param string|null $number
+ * @return string
+ */
+if (!function_exists('whatsappLink')) {
+    function whatsappLink($number = null) {
+        $number = trim((string) $number);
+        if (preg_match('~^https?://~i', $number) && !preg_match('~wa\.me/\+?\d~i', $number)) {
+            return $number;
+        }
+        $digits = ltrim(preg_replace('/\D/', '', $number), '0');
+        if (strlen($digits) === 9 && $digits[0] === '5') {
+            $digits = '966' . $digits;
+        }
+        return 'https://wa.me/' . $digits;
+    }
+}

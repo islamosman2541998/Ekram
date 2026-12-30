@@ -3,6 +3,7 @@
 namespace App\Traits;
 
 use upload;
+use App\Support\WebpImage;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\ImageManagerStatic as Image;
@@ -35,6 +36,7 @@ trait FileHandler
 
         if($image && $this->generateThumbStatus && $extension !== 'pdf'){
             $thumbnailPath = $this->createThumbnail($image, $path);
+            WebpImage::generate($image);
         }
         return $image;
     }
@@ -56,6 +58,7 @@ trait FileHandler
     {
         $thumb_path = str_replace("attachments/", $this->thumbspath, $path);
         if($thumb_path)@Storage::disk('public')->delete($thumb_path);
+        if($path)@Storage::disk('public')->delete(WebpImage::pathFor($path));
         if($path)@Storage::disk('public')->delete($path);
     }
     public function delete_dir($path = '')

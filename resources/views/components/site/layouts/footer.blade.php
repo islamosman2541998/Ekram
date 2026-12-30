@@ -7,7 +7,7 @@
         <div class="first p-3 h-100">
           <div class="footer-text">
             <div class="ImgContainer d-flex justify-content-between align-items-center">
-              <img src="{{ asset(getImage($settings->getItem('logo'))) }}" class="img-fluid footerimg" alt="" />
+              <img src="{{ asset(getImage($settings->getItem('logo'))) }}" class="img-fluid footerimg" alt="{{ $settings->getItem('site_name') }}" />
 
             </div>
             <h2 class="first-title">عــن الجمعية</h2>
@@ -48,7 +48,7 @@
                     @endif
 
                     @if( $settings->getContactInformationData('whatsapp'))
-                    <a class="icon" href="{{ $settings->getContactInformationData('whatsapp') }}">
+                    <a class="icon" href="{{ whatsappLink($settings->getContactInformationData('whatsapp')) }}">
                         <i class="fa-brands fa-whatsapp"></i>
                     </a>
                     @endif
@@ -85,7 +85,7 @@
                     </a>
                     @endif
                     @if ($settings->getContactInformationData('phone'))
-                    <a class="contact" href="https://wa.me/{{ $settings->getContactInformationData('phone') }}">
+                    <a class="contact" href="{{ whatsappLink($settings->getContactInformationData('phone')) }}">
                         <span>{{ $settings->getContactInformationData('phone') }}</span>
                         <i class="fa-solid  fa-blender-phone"></i>
                     </a>
@@ -103,14 +103,14 @@
 
           <div class="ImgContainer2 d-flex justify-content-center align-items-center mt-2" style="    display: flex !important;
             gap: 2rem;">
-            <img src="{{ asset('img/pay-1.png') }}" class="img-fluid imgg" alt="" />
-            <img src="{{ asset('img/pay-2.png') }}" class="img-fluid imgg" alt="" />
-            <img src="{{ asset('img/pay-4.png') }}" class="img-fluid imgg" alt="" />
+            <img src="{{ asset('img/pay-1.png') }}" class="img-fluid imgg" alt="تحويل بنكي" />
+            <img src="{{ asset('img/pay-2.png') }}" class="img-fluid imgg" alt="Apple Pay" />
+            <img src="{{ asset('img/pay-4.png') }}" class="img-fluid imgg" alt="مدى وفيزا وماستركارد" />
           </div>
         </div>
       </div>
 
     </div>
 
-    <img src="{{ asset('img/1.jpg') }}" style="height:4rem;width:100%;object-fit:cover;">
+    <img src="{{ asset('img/1.jpg') }}" alt="" style="height:4rem;width:100%;object-fit:cover;">
   </footer>

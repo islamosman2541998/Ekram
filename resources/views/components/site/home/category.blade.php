@@ -25,8 +25,8 @@
                                 <div class="program-card h-100">
                                     <div class="program-card-img">
                                         @if ($category->background_image)
-                                            <img src="{{ asset(getImage($category->background_image) ?? 'site/img/icon3.png') }}"
-                                                class="img-fluid" alt="برنامج ترفيهي">
+                                            <img src="{{ asset(getImageWebp($category->background_image)) }}"
+                                                class="img-fluid" alt="{{ $category->trans->first()?->title }}">
                                         @endif
                                     </div>
                                     <div class="program-card-body" style="background-color: {{ $cardColors[$key % count($cardColors)] }};">
@@ -35,7 +35,7 @@
                                                 $title = $category->trans->first()?->title ?? '';
                                             @endphp
                                             <h1 class="program-card-title fw-bold mb-3 main-font">{{ $title }}</h1>
-                                            <img src="./img/3 (4).png" class="programImg">
+                                            <img src="./img/3 (4).png" class="programImg" alt="">
                                         </div>
                                         <div class="programP">
                                             @php

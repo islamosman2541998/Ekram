@@ -246,10 +246,13 @@ document.addEventListener("DOMContentLoaded", function () {
   const navIcon = document.querySelector(".nav-icon");
   const collapse = document.querySelector(".navbar-collapse");
   const customHamburger = document.querySelector(".custom-hamburger");
-  navIcon.addEventListener("click", function () {
-    customHamburger.classList.toggle("active");
-    collapse.classList.toggle("active");
-  });
+  // The new header has no .nav-icon, so only bind when the old navbar is present
+  if (navIcon) {
+    navIcon.addEventListener("click", function () {
+      customHamburger?.classList.toggle("active");
+      collapse?.classList.toggle("active");
+    });
+  }
   navLinks.forEach((link) => {
     link.addEventListener("click", function () {
       link.classList.toggle("show");

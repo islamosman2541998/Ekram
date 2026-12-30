@@ -13,13 +13,13 @@
                         $translation = $item->trans?->where('locale', app()->getLocale())->first();
                         $title = $translation->title ?? '';
                         $slug = $translation->slug ?? '';
-                        $image = getImage($item->image);
+                        $image = getImageWebp($item->image);
                     @endphp
 
                     <article class="swiper-slide media-card">
                         <a href="{{ route('site.news.show', $slug) }}" class="media-link">
                             <div class="media-img">
-                                <img src="{{ asset($image) }}" alt="{{ $title }}">
+                                <img src="{{ asset($image) }}" alt="{{ $title }}" loading="lazy">
                             </div>
 
                             <div class="media-body">

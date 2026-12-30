@@ -12,7 +12,7 @@
   <!--Custom Script-->
   <script src="{{ asset('site/js/cart.js') }}"></script>
   <script src="{{ asset('site/js/project.js') }}"></script>
-  <script src="{{ asset('site/js/main.js') }}?v=0.0.4"></script>
+  <script src="{{ asset('site/js/main.js') }}?v=0.0.5"></script>
 
   <!-- VITE JS -->
   {{-- @vite(['resources/assets/site/app.js']) --}}

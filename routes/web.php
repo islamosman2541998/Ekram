@@ -28,6 +28,7 @@ use App\Http\Controllers\Site\PaymentController;
 use App\Http\Controllers\Site\ProfileCardsController;
 use App\Http\Controllers\Site\ProfileController;
 use App\Http\Controllers\Site\ProjectCategoryController;
+use App\Http\Controllers\Site\SitemapController;
 use App\Http\Controllers\Site\ReferAffiliateController;
 use App\Http\Controllers\Site\Referer\RefererAuthController;
 use App\Http\Controllers\Site\Referer\RefererController;
@@ -260,6 +261,8 @@ Route::group([
 Route::group(['prefix' => 'laravel-filemanager', 'middleware' => ['web', 'auth']], function () {
     \UniSharp\Laravelfilemanager\Lfm::routes();
 });
+
+Route::get('sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 Route::get('moyasar-callback', [MoyasarPaymentController::class, 'callback'])
     ->name('site.moyasar.callback')

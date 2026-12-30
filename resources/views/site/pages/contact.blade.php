@@ -31,7 +31,7 @@
                             @endif
 
                             @if ($settings->getContactInformationData('whatsapp'))
-                                <a href="https://wa.me/{{ $settings->getContactInformationData('whatsapp') }}" class="contact-detail-item">
+                                <a href="{{ whatsappLink($settings->getContactInformationData('whatsapp')) }}" class="contact-detail-item">
                                     <div class="contact-detail-icon whatsapp">
                                         <i class="fa-brands fa-whatsapp"></i>
                                     </div>

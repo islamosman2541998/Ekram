@@ -13,14 +13,14 @@ $settings = App\Charity\Settings\SettingSingleton::getInstance();
             @forelse ($slides as $key => $slide)
             <div class="swiper-slide hero-slide">
                 {{-- Full-bleed background image --}}
-                <img src="{{ asset(getImage($slide->image) ?? 'site/img/bannerBG.png') }}" alt="" class="hero-bg">
+                <img src="{{ asset(getImageWebp($slide->image)) }}" alt="{{ @$slide->trans?->where('locale', $current_lang)->first()?->title ?: $settings->getItem('site_name') }}" class="hero-bg">
                 <div class="hero-overlay"></div>
 
                 {{-- Logo + text on top of the image (right side) --}}
                 <div class="hero-content" dir="rtl">
                     <div class="hero-content-inner">
                         <div class="logo-container mb-4 d-none d-lg-block">
-                            <img src="{{ asset(getImage($settings->getItem('logo')) ?? site_path('img/logo.png')) }}" alt="" class="logo-img">
+                            <img src="{{ asset(getImage($settings->getItem('logo')) ?? site_path('img/logo.png')) }}" alt="{{ $settings->getItem('site_name') }}" class="logo-img">
                         </div>
 
                         <p class="description second-font">

@@ -21,6 +21,19 @@ if (!function_exists('getImage')) {
     }
 }
 
+if (!function_exists('getImageWebp')) {
+    /**
+     * URL of the lighter WebP copy when it exists, otherwise the original image.
+     */
+    function getImageWebp($path = null)
+    {
+        if ($path && Storage::disk('public')->exists(\App\Support\WebpImage::pathFor($path))) {
+            return Storage::url(\App\Support\WebpImage::pathFor($path));
+        }
+        return getImage($path);
+    }
+}
+
 if (!function_exists('getImageThumb')) {
     function getImageThumb($path = "empty.png")
     {

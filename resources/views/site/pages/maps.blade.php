@@ -2,8 +2,8 @@
   <section class="contactsection">
     <div class="row g-0">
       <div class="col-lg-7 col-md-6 conImg">
-        <img src="img/WhatsApp Image 2025-12-25 at 1.21.46 PM.jpeg" class="contactImg d-lg-none">
-        <img src="img/7 (1).png" class="contactImg d-none d-lg-block">
+        <img src="img/WhatsApp Image 2025-12-25 at 1.21.46 PM.jpeg" class="contactImg d-lg-none" alt="جمعية إكرام المسنين بمنطقة مكة المكرمة" loading="lazy">
+        <img src="img/map-banner.webp" class="contactImg d-none d-lg-block" alt="جمعية إكرام المسنين بمنطقة مكة المكرمة" loading="lazy">
       </div>
       <div class="col-lg-5 col-md-6">
         <iframe class="mapdiv"
